@@ -1,0 +1,11 @@
+{
+ "Shush": {"fa": "شوش"},
+ "Sorkheh": {"fa": "سرخه"},
+ "Shahmirzad": {"fa": "شهمیرزاد"},
+ "Isfahan": {"fa": "اصفهان"},
+ "Bandar-e-Gaz": {"fa": "بندر گز", "province": "golestan"},
+ "Ashkezar": {"fa": "اشکذر"},
+ "Paveh": {"fa": "پاوه", "province": "kermanshah"},
+ "City of Tehran": {"fa": "تهران"},
+ "Shahariar": {"fa": "شهریار", "province": "tehran"}
+}

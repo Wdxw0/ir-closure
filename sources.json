@@ -1,0 +1,25 @@
+{
+  "telegram": [
+    "Akhbare_madrs",
+    "asrmarkazi",
+    "eaz_gov",
+    "azarbaijan_gharbi",
+    "Ardabil_Az",
+    "news_alborz",
+    "kh_zb",
+    "Tehran_Tel",
+    "fars_Chb",
+    "KhorasanjonobiFars",
+    "razavieduu",
+    "zanjandili",
+    "semnan_channel",
+    "balochestaniha1",
+    "Qazvin",
+    "qomiribnews",
+    "kermanshah19",
+    "Golestan_best",
+    "Hormozgan_Qeshm"
+  ],
+  "rss": [],
+  "_how_to_add": "Add public Telegram channel names (no @) to \"telegram\" and RSS/Atom feed URLs to \"rss\". Then run: py update_status.py --check"
+}

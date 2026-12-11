@@ -1,0 +1,3016 @@
+{
+"42": {
+"province": "yazd",
+"en": "Ashkezar",
+"fa": "اشکذر",
+"score": 1.0
+},
+"215": {
+"province": "semnan",
+"en": "Sorkheh",
+"fa": "سرخه",
+"score": 1.0
+},
+"249": {
+"province": "semnan",
+"en": "Shahmirzad",
+"fa": "شهمیرزاد",
+"score": 1.0
+},
+"250": {
+"province": "khuzestan",
+"en": "Shush",
+"fa": "شوش",
+"score": 1.0
+},
+"399": {
+"province": "kermanshah",
+"en": "Paveh",
+"fa": "پاوه",
+"score": 1.0
+},
+"400": {
+"province": "kermanshah",
+"en": "Paveh",
+"fa": "پاوه",
+"score": 1.0
+},
+"428": {
+"province": "tehran",
+"en": "City of Tehran",
+"fa": "تهران",
+"score": 1.0
+},
+"429": {
+"province": "tehran",
+"en": "Shahariar",
+"fa": "شهریار",
+"score": 1.0
+},
+"430": {
+"province": "golestan",
+"en": "Bandar-e-Gaz",
+"fa": "بندر گز",
+"score": 1.0
+},
+"431": {
+"province": "isfahan",
+"en": "Isfahan",
+"fa": "اصفهان",
+"score": 1.0
+},
+"0": {
+"province": "north-khorasan",
+"en": "Shirwan",
+"fa": "شیروان",
+"score": 1.0,
+"guess": "شیروان"
+},
+"1": {
+"province": "north-khorasan",
+"en": "Esfarayen County",
+"fa": "اسفراین",
+"score": 1.0,
+"guess": "اسفراین"
+},
+"68": {
+"province": "north-khorasan",
+"en": "Bojnurd",
+"fa": "بجنورد",
+"score": 0.91,
+"guess": "بجنورد"
+},
+"117": {
+"province": "north-khorasan",
+"en": "Jajrom",
+"fa": "جاجرم",
+"score": 1.0,
+"guess": "جاجرم"
+},
+"174": {
+"province": "north-khorasan",
+"en": "Raz and Jargalan",
+"fa": "راز و جرگلان",
+"score": 0.82,
+"guess": "راز و جرگلان"
+},
+"266": {
+"province": "north-khorasan",
+"en": "Faruj",
+"fa": "فاروج",
+"score": 0.86,
+"guess": "فاروج"
+},
+"333": {
+"province": "north-khorasan",
+"en": "Maneh and Samalqan",
+"fa": "مانه و سملقان",
+"score": 0.84,
+"guess": "مانه و سملقان"
+},
+"417": {
+"province": "north-khorasan",
+"en": "Garmeh",
+"fa": "گرمه",
+"score": 1.0,
+"guess": "گرمه"
+},
+"2": {
+"province": "ilam",
+"en": "Eyvan County",
+"fa": "ایوان",
+"score": 1.0,
+"guess": "ایوان"
+},
+"3": {
+"province": "ilam",
+"en": "Abdanan County",
+"fa": "آبدانان",
+"score": 1.0,
+"guess": "آبدانان"
+},
+"4": {
+"province": "ilam",
+"en": "Dehloran County",
+"fa": "دهلران",
+"score": 1.0,
+"guess": "دهلران"
+},
+"5": {
+"province": "ilam",
+"en": "Darreh Shahr County",
+"fa": "دره شهر",
+"score": 1.0,
+"guess": "دره شهر"
+},
+"6": {
+"province": "ilam",
+"en": "Mehran County",
+"fa": "مهران",
+"score": 1.0,
+"guess": "مهران"
+},
+"58": {
+"province": "ilam",
+"en": "Ilam",
+"fa": "ایلام",
+"score": 1.0,
+"guess": "ایلام"
+},
+"69": {
+"province": "ilam",
+"en": "Badreh",
+"fa": "بدره",
+"score": 1.0,
+"guess": "بدره"
+},
+"233": {
+"province": "ilam",
+"en": "Sirvan",
+"fa": "سیروان",
+"score": 1.0,
+"guess": "سیروان"
+},
+"349": {
+"province": "ilam",
+"en": "Malekshahi",
+"fa": "ملکشاهی",
+"score": 1.0,
+"guess": "ملکشاهی"
+},
+"411": {
+"province": "ilam",
+"en": "Chardavol",
+"fa": "چرداول",
+"score": 1.0,
+"guess": "چرداول"
+},
+"7": {
+"province": "west-azerbaijan",
+"en": "Chaldoran County",
+"fa": "چالدران",
+"score": 1.0,
+"guess": "چالدران"
+},
+"34": {
+"province": "west-azerbaijan",
+"en": "Urumia",
+"fa": "ارومیه",
+"score": 0.67,
+"guess": "ارومیه"
+},
+"43": {
+"province": "west-azerbaijan",
+"en": "Ashnavieh",
+"fa": "اشنویه",
+"score": 1.0,
+"guess": "اشنویه"
+},
+"96": {
+"province": "west-azerbaijan",
+"en": "Bukan",
+"fa": "بوکان",
+"score": 0.86,
+"guess": "بوکان"
+},
+"110": {
+"province": "west-azerbaijan",
+"en": "Takab",
+"fa": "تکاب",
+"score": 1.0,
+"guess": "تکاب"
+},
+"150": {
+"province": "west-azerbaijan",
+"en": "Khoy",
+"fa": "خوی",
+"score": 0.67,
+"guess": "خوی"
+},
+"216": {
+"province": "west-azerbaijan",
+"en": "Sardasht",
+"fa": "سر دشت",
+"score": 1.0,
+"guess": "سر دشت"
+},
+"223": {
+"province": "west-azerbaijan",
+"en": "Salmas",
+"fa": "سلماس",
+"score": 1.0,
+"guess": "سلماس"
+},
+"241": {
+"province": "west-azerbaijan",
+"en": "Shahindezh",
+"fa": "شاهین دژ",
+"score": 1.0,
+"guess": "شاهین دژ"
+},
+"252": {
+"province": "west-azerbaijan",
+"en": "Showt",
+"fa": "شوط",
+"score": 1.0,
+"guess": "شوط"
+},
+"332": {
+"province": "west-azerbaijan",
+"en": "Maku",
+"fa": "ماکو",
+"score": 0.8,
+"guess": "ماکو"
+},
+"353": {
+"province": "west-azerbaijan",
+"en": "Mahabad",
+"fa": "مهاباد",
+"score": 1.0,
+"guess": "مهاباد"
+},
+"359": {
+"province": "west-azerbaijan",
+"en": "Miandoab",
+"fa": "میاندوآب",
+"score": 0.89,
+"guess": "میاندوآب"
+},
+"371": {
+"province": "west-azerbaijan",
+"en": "Naghadeh",
+"fa": "نقده",
+"score": 1.0,
+"guess": "نقده"
+},
+"402": {
+"province": "west-azerbaijan",
+"en": "Poldasht",
+"fa": "پلدشت",
+"score": 1.0,
+"guess": "پلدشت"
+},
+"403": {
+"province": "west-azerbaijan",
+"en": "Piranshahr",
+"fa": "پیرانشهر",
+"score": 1.0,
+"guess": "پیرانشهر"
+},
+"409": {
+"province": "west-azerbaijan",
+"en": "Chaypareh",
+"fa": "چایپاره",
+"score": 1.0,
+"guess": "چایپاره"
+},
+"8": {
+"province": "kurdistan",
+"en": "Saqqez",
+"fa": "سقز",
+"score": 1.0,
+"guess": "سقز"
+},
+"9": {
+"province": "kurdistan",
+"en": "Baneh",
+"fa": "بانه",
+"score": 1.0,
+"guess": "بانه"
+},
+"98": {
+"province": "kurdistan",
+"en": "Bijar",
+"fa": "بیجار",
+"score": 1.0,
+"guess": "بیجار"
+},
+"167": {
+"province": "kurdistan",
+"en": "Dehgolan",
+"fa": "دهگلان",
+"score": 1.0,
+"guess": "دهگلان"
+},
+"171": {
+"province": "kurdistan",
+"en": "Divandareh",
+"fa": "دیواندره",
+"score": 1.0,
+"guess": "دیواندره"
+},
+"218": {
+"province": "kurdistan",
+"en": "Sarvabad",
+"fa": "سروآباد",
+"score": 1.0,
+"guess": "سروآباد"
+},
+"227": {
+"province": "kurdistan",
+"en": "Sanandaj",
+"fa": "سنندج",
+"score": 1.0,
+"guess": "سنندج"
+},
+"287": {
+"province": "kurdistan",
+"en": "Ghorveh",
+"fa": "قروه",
+"score": 1.0,
+"guess": "قروه"
+},
+"301": {
+"province": "kurdistan",
+"en": "Kamyaran",
+"fa": "کامیاران",
+"score": 1.0,
+"guess": "کامیاران"
+},
+"342": {
+"province": "kurdistan",
+"en": "Marivan",
+"fa": "مریوان",
+"score": 1.0,
+"guess": "مریوان"
+},
+"10": {
+"province": "khuzestan",
+"en": "Abadan",
+"fa": "آبادان",
+"score": 1.0,
+"guess": "آبادان"
+},
+"20": {
+"province": "khuzestan",
+"en": "Aghajari",
+"fa": "آغاجاری",
+"score": 1.0,
+"guess": "آغاجاری"
+},
+"49": {
+"province": "khuzestan",
+"en": "Omidieh",
+"fa": "امیدیه",
+"score": 1.0,
+"guess": "امیدیه"
+},
+"51": {
+"province": "khuzestan",
+"en": "Andika",
+"fa": "اندیکا",
+"score": 1.0,
+"guess": "اندیکا"
+},
+"52": {
+"province": "khuzestan",
+"en": "Andimeshk",
+"fa": "اندیمشک",
+"score": 1.0,
+"guess": "اندیمشک"
+},
+"54": {
+"province": "khuzestan",
+"en": "Ahvaz",
+"fa": "اهواز",
+"score": 1.0,
+"guess": "اهواز"
+},
+"56": {
+"province": "khuzestan",
+"en": "Izeh",
+"fa": "ایذه",
+"score": 1.0,
+"guess": "ایذه"
+},
+"63": {
+"province": "khuzestan",
+"en": "Baghmalek",
+"fa": "باغ ملک",
+"score": 1.0,
+"guess": "باغ ملک"
+},
+"66": {
+"province": "khuzestan",
+"en": "Bavi",
+"fa": "باوی",
+"score": 1.0,
+"guess": "باوی"
+},
+"85": {
+"province": "khuzestan",
+"en": "Bandar-e-Mahshahr",
+"fa": "بندر ماهشهر",
+"score": 1.0,
+"guess": "بندر ماهشهر"
+},
+"89": {
+"province": "khuzestan",
+"en": "Behbahan",
+"fa": "بهبهان",
+"score": 1.0,
+"guess": "بهبهان"
+},
+"128": {
+"province": "khuzestan",
+"en": "Hamidieh",
+"fa": "حمیدیه",
+"score": 1.0,
+"guess": "حمیدیه"
+},
+"137": {
+"province": "khuzestan",
+"en": "Khoramshahr",
+"fa": "خرمشهر",
+"score": 1.0,
+"guess": "خرمشهر"
+},
+"157": {
+"province": "khuzestan",
+"en": "Dezful",
+"fa": "دزفول",
+"score": 0.89,
+"guess": "دزفول"
+},
+"158": {
+"province": "khuzestan",
+"en": "Dasht-e-Azadegan",
+"fa": "دشت آزادگان",
+"score": 1.0,
+"guess": "دشت آزادگان"
+},
+"176": {
+"province": "khuzestan",
+"en": "Ramshir",
+"fa": "رامشیر",
+"score": 1.0,
+"guess": "رامشیر"
+},
+"177": {
+"province": "khuzestan",
+"en": "Ramhormoz",
+"fa": "رامهرمز",
+"score": 1.0,
+"guess": "رامهرمز"
+},
+"237": {
+"province": "khuzestan",
+"en": "Shadegan",
+"fa": "شادگان",
+"score": 1.0,
+"guess": "شادگان"
+},
+"251": {
+"province": "khuzestan",
+"en": "Shushtar",
+"fa": "شوشتر",
+"score": 0.75,
+"guess": "شوشتر"
+},
+"297": {
+"province": "khuzestan",
+"en": "Karun",
+"fa": "کارون",
+"score": 0.86,
+"guess": "کارون"
+},
+"324": {
+"province": "khuzestan",
+"en": "Lali",
+"fa": "لالی",
+"score": 1.0,
+"guess": "لالی"
+},
+"343": {
+"province": "khuzestan",
+"en": "Masjedsoleyman",
+"fa": "مسجد سلیمان",
+"score": 1.0,
+"guess": "مسجد سلیمان"
+},
+"387": {
+"province": "khuzestan",
+"en": "Haftgol",
+"fa": "هفتگل",
+"score": 1.0,
+"guess": "هفتگل"
+},
+"389": {
+"province": "khuzestan",
+"en": "Hendijan",
+"fa": "هندیجان",
+"score": 1.0,
+"guess": "هندیجان"
+},
+"390": {
+"province": "khuzestan",
+"en": "Hoveyzeh",
+"fa": "هویزه",
+"score": 1.0,
+"guess": "هویزه"
+},
+"414": {
+"province": "khuzestan",
+"en": "Gotvand",
+"fa": "گتوند",
+"score": 1.0,
+"guess": "گتوند"
+},
+"11": {
+"province": "fars",
+"en": "Abadeh",
+"fa": "آباده",
+"score": 1.0,
+"guess": "آباده"
+},
+"33": {
+"province": "fars",
+"en": "Arsanjan",
+"fa": "ارسنجان",
+"score": 1.0,
+"guess": "ارسنجان"
+},
+"36": {
+"province": "fars",
+"en": "Estahban",
+"fa": "استهبان",
+"score": 1.0,
+"guess": "استهبان"
+},
+"45": {
+"province": "fars",
+"en": "Eqlid",
+"fa": "اقلید",
+"score": 1.0,
+"guess": "اقلید"
+},
+"94": {
+"province": "fars",
+"en": "Bavanat",
+"fa": "بوانات",
+"score": 1.0,
+"guess": "بوانات"
+},
+"122": {
+"province": "fars",
+"en": "Jahrom",
+"fa": "جهرم",
+"score": 1.0,
+"guess": "جهرم"
+},
+"133": {
+"province": "fars",
+"en": "Kharameh",
+"fa": "خرامه",
+"score": 1.0,
+"guess": "خرامه"
+},
+"135": {
+"province": "fars",
+"en": "Khorambid",
+"fa": "خرم بید",
+"score": 1.0,
+"guess": "خرم بید"
+},
+"143": {
+"province": "fars",
+"en": "Khonj",
+"fa": "خنج",
+"score": 1.0,
+"guess": "خنج"
+},
+"151": {
+"province": "fars",
+"en": "Darab",
+"fa": "داراب",
+"score": 1.0,
+"guess": "داراب"
+},
+"182": {
+"province": "fars",
+"en": "Rostam",
+"fa": "رستم",
+"score": 1.0,
+"guess": "رستم"
+},
+"200": {
+"province": "fars",
+"en": "Zarindasht",
+"fa": "زرین دشت",
+"score": 1.0,
+"guess": "زرین دشت"
+},
+"219": {
+"province": "fars",
+"en": "Sarvestan",
+"fa": "سروستان",
+"score": 1.0,
+"guess": "سروستان"
+},
+"236": {
+"province": "fars",
+"en": "Sepidan",
+"fa": "سپیدان",
+"score": 1.0,
+"guess": "سپیدان"
+},
+"253": {
+"province": "fars",
+"en": "Shiraz",
+"fa": "شیراز",
+"score": 1.0,
+"guess": "شیراز"
+},
+"269": {
+"province": "fars",
+"en": "Farashband",
+"fa": "فراشبند",
+"score": 1.0,
+"guess": "فراشبند"
+},
+"276": {
+"province": "fars",
+"en": "Fasa",
+"fa": "فسا",
+"score": 1.0,
+"guess": "فسا"
+},
+"281": {
+"province": "fars",
+"en": "Firuzabad",
+"fa": "فیروز آباد",
+"score": 0.91,
+"guess": "فیروز آباد"
+},
+"296": {
+"province": "fars",
+"en": "Qir and Karzin",
+"fa": "قیروکارزین",
+"score": 0.8,
+"guess": "قیروکارزین"
+},
+"298": {
+"province": "fars",
+"en": "Kazerun",
+"fa": "کازرون",
+"score": 0.89,
+"guess": "کازرون"
+},
+"317": {
+"province": "fars",
+"en": "Kavar",
+"fa": "کوار",
+"score": 1.0,
+"guess": "کوار"
+},
+"323": {
+"province": "fars",
+"en": "Larestan",
+"fa": "لارستان",
+"score": 1.0,
+"guess": "لارستان"
+},
+"325": {
+"province": "fars",
+"en": "Lamerd",
+"fa": "لامرد",
+"score": 1.0,
+"guess": "لامرد"
+},
+"341": {
+"province": "fars",
+"en": "Marvdasht",
+"fa": "مرودشت",
+"score": 1.0,
+"guess": "مرودشت"
+},
+"350": {
+"province": "fars",
+"en": "Mamasani",
+"fa": "ممسنی",
+"score": 1.0,
+"guess": "ممسنی"
+},
+"355": {
+"province": "fars",
+"en": "Mehr",
+"fa": "مهر",
+"score": 1.0,
+"guess": "مهر"
+},
+"378": {
+"province": "fars",
+"en": "Neyriz",
+"fa": "نی ریز",
+"score": 1.0,
+"guess": "نی ریز"
+},
+"397": {
+"province": "fars",
+"en": "Pasargad",
+"fa": "پاسارگاد",
+"score": 1.0,
+"guess": "پاسارگاد"
+},
+"415": {
+"province": "fars",
+"en": "Gerash",
+"fa": "گراش",
+"score": 1.0,
+"guess": "گراش"
+},
+"12": {
+"province": "qazvin",
+"en": "Abyek",
+"fa": "آبیک",
+"score": 1.0,
+"guess": "آبیک"
+},
+"23": {
+"province": "qazvin",
+"en": "Avaj",
+"fa": "آوج",
+"score": 1.0,
+"guess": "آوج"
+},
+"46": {
+"province": "qazvin",
+"en": "Alborz",
+"fa": "البرز",
+"score": 1.0,
+"guess": "البرز"
+},
+"92": {
+"province": "qazvin",
+"en": "Buin Zahra",
+"fa": "بوئین زهرا",
+"score": 0.91,
+"guess": "بوئین زهرا"
+},
+"102": {
+"province": "qazvin",
+"en": "Takestan",
+"fa": "تاکستان",
+"score": 1.0,
+"guess": "تاکستان"
+},
+"289": {
+"province": "qazvin",
+"en": "Qazvin",
+"fa": "قزوین",
+"score": 1.0,
+"guess": "قزوین"
+},
+"13": {
+"province": "east-azerbaijan",
+"en": "Azarshahr",
+"fa": "آذرشهر",
+"score": 1.0,
+"guess": "آذرشهر"
+},
+"38": {
+"province": "east-azerbaijan",
+"en": "Osku",
+"fa": "اسکو",
+"score": 0.8,
+"guess": "اسکو"
+},
+"53": {
+"province": "east-azerbaijan",
+"en": "Ahar",
+"fa": "اهر",
+"score": 1.0,
+"guess": "اهر"
+},
+"75": {
+"province": "east-azerbaijan",
+"en": "Bostanabad",
+"fa": "بستان آباد",
+"score": 1.0,
+"guess": "بستان آباد"
+},
+"81": {
+"province": "east-azerbaijan",
+"en": "Bonab",
+"fa": "بناب",
+"score": 1.0,
+"guess": "بناب"
+},
+"104": {
+"province": "east-azerbaijan",
+"en": "Tabriz",
+"fa": "تبریز",
+"score": 1.0,
+"guess": "تبریز"
+},
+"120": {
+"province": "east-azerbaijan",
+"en": "Jolfa",
+"fa": "جلفا",
+"score": 1.0,
+"guess": "جلفا"
+},
+"131": {
+"province": "east-azerbaijan",
+"en": "Khoda Afarin",
+"fa": "خدا آفرین",
+"score": 1.0,
+"guess": "خدا آفرین"
+},
+"209": {
+"province": "east-azerbaijan",
+"en": "Sarab",
+"fa": "سراب",
+"score": 1.0,
+"guess": "سراب"
+},
+"242": {
+"province": "east-azerbaijan",
+"en": "Shabestar",
+"fa": "شبستر",
+"score": 1.0,
+"guess": "شبستر"
+},
+"261": {
+"province": "east-azerbaijan",
+"en": "Ajabshir",
+"fa": "عجب شیر",
+"score": 1.0,
+"guess": "عجب شیر"
+},
+"310": {
+"province": "east-azerbaijan",
+"en": "Kaleybar",
+"fa": "کلیبر",
+"score": 1.0,
+"guess": "کلیبر"
+},
+"338": {
+"province": "east-azerbaijan",
+"en": "Maragheh",
+"fa": "مراغه",
+"score": 1.0,
+"guess": "مراغه"
+},
+"340": {
+"province": "east-azerbaijan",
+"en": "Marand",
+"fa": "مرند",
+"score": 1.0,
+"guess": "مرند"
+},
+"348": {
+"province": "east-azerbaijan",
+"en": "Malekan",
+"fa": "ملکان",
+"score": 1.0,
+"guess": "ملکان"
+},
+"361": {
+"province": "east-azerbaijan",
+"en": "Mianeh",
+"fa": "میانه",
+"score": 1.0,
+"guess": "میانه"
+},
+"385": {
+"province": "east-azerbaijan",
+"en": "Heris",
+"fa": "هریس",
+"score": 1.0,
+"guess": "هریس"
+},
+"386": {
+"province": "east-azerbaijan",
+"en": "Hashtrud",
+"fa": "هشترود",
+"score": 0.91,
+"guess": "هشترود"
+},
+"393": {
+"province": "east-azerbaijan",
+"en": "Varzaqan",
+"fa": "ورزقان",
+"score": 1.0,
+"guess": "ورزقان"
+},
+"406": {
+"province": "east-azerbaijan",
+"en": "Charuymaq",
+"fa": "چاراویماق",
+"score": 0.89,
+"guess": "چاراویماق"
+},
+"14": {
+"province": "semnan",
+"en": "Aradan",
+"fa": "آرادان",
+"score": 1.0,
+"guess": "آرادان"
+},
+"153": {
+"province": "semnan",
+"en": "Damghan",
+"fa": "دامغان",
+"score": 1.0,
+"guess": "دامغان"
+},
+"224": {
+"province": "semnan",
+"en": "Semnan",
+"fa": "سمنان",
+"score": 1.0,
+"guess": "سمنان"
+},
+"239": {
+"province": "semnan",
+"en": "Shahrud",
+"fa": "شاهرود",
+"score": 0.89,
+"guess": "شاهرود"
+},
+"354": {
+"province": "semnan",
+"en": "Mehdishahr",
+"fa": "مهدی شهر",
+"score": 1.0,
+"guess": "مهدی شهر"
+},
+"358": {
+"province": "semnan",
+"en": "Miami",
+"fa": "میامی",
+"score": 1.0,
+"guess": "میامی"
+},
+"416": {
+"province": "semnan",
+"en": "Garmsar",
+"fa": "گرمسار",
+"score": 1.0,
+"guess": "گرمسار"
+},
+"15": {
+"province": "isfahan",
+"en": "Aran and Bidgol",
+"fa": "آران و بیدگل",
+"score": 0.86,
+"guess": "آران و بیدگل"
+},
+"29": {
+"province": "isfahan",
+"en": "Ardestan",
+"fa": "اردستان",
+"score": 1.0,
+"guess": "اردستان"
+},
+"44": {
+"province": "isfahan",
+"en": "Isfahan County",
+"fa": "اصفهان",
+"score": 1.0,
+"guess": "اصفهان"
+},
+"70": {
+"province": "isfahan",
+"en": "Barkhar",
+"fa": "برخوار",
+"score": 0.89,
+"guess": "برخوار"
+},
+"93": {
+"province": "isfahan",
+"en": "Buin and Miandasht",
+"fa": "بوئین میاندشت",
+"score": 0.88,
+"guess": "بوئین میاندشت"
+},
+"115": {
+"province": "isfahan",
+"en": "Tiran and Karvan",
+"fa": "تیران و کرون",
+"score": 0.88,
+"guess": "تیران و کرون"
+},
+"141": {
+"province": "isfahan",
+"en": "Khomeini Shahr",
+"fa": "خمینی شهر",
+"score": 1.0,
+"guess": "خمینی شهر"
+},
+"146": {
+"province": "isfahan",
+"en": "Khansar",
+"fa": "خوانسار",
+"score": 0.89,
+"guess": "خوانسار"
+},
+"147": {
+"province": "isfahan",
+"en": "Khur and Biabanak",
+"fa": "خور و بیابانک",
+"score": 0.71,
+"guess": "خور و بیابانک"
+},
+"166": {
+"province": "isfahan",
+"en": "Dehaqan",
+"fa": "دهاقان",
+"score": 1.0,
+"guess": "دهاقان"
+},
+"225": {
+"province": "isfahan",
+"en": "Semirom",
+"fa": "سمیرم",
+"score": 1.0,
+"guess": "سمیرم"
+},
+"240": {
+"province": "isfahan",
+"en": "Shahin Shahr and Meymeh",
+"fa": "شاهین شهر و میمه",
+"score": 0.84,
+"guess": "شاهین شهر و میمه"
+},
+"246": {
+"province": "isfahan",
+"en": "Sahreza",
+"fa": "شهرضا",
+"score": 0.75,
+"guess": "شهرضا"
+},
+"272": {
+"province": "isfahan",
+"en": "Fereydan",
+"fa": "فریدن",
+"score": 1.0,
+"guess": "فریدن"
+},
+"273": {
+"province": "isfahan",
+"en": "Fereydunshahr",
+"fa": "فریدونشهر",
+"score": 0.93,
+"guess": "فریدونشهر"
+},
+"277": {
+"province": "isfahan",
+"en": "Falaverjan",
+"fa": "فلاورجان",
+"score": 1.0,
+"guess": "فلاورجان"
+},
+"299": {
+"province": "isfahan",
+"en": "Kashan",
+"fa": "کاشان",
+"score": 1.0,
+"guess": "کاشان"
+},
+"328": {
+"province": "isfahan",
+"en": "Lenjan",
+"fa": "لنجان",
+"score": 1.0,
+"guess": "لنجان"
+},
+"335": {
+"province": "isfahan",
+"en": "Mobarakeh",
+"fa": "مبارکه",
+"score": 1.0,
+"guess": "مبارکه"
+},
+"366": {
+"province": "isfahan",
+"en": "Nain",
+"fa": "نائین",
+"score": 1.0,
+"guess": "نائین"
+},
+"367": {
+"province": "isfahan",
+"en": "Najafabad",
+"fa": "نجف آباد",
+"score": 1.0,
+"guess": "نجف آباد"
+},
+"369": {
+"province": "isfahan",
+"en": "Natanz",
+"fa": "نطنز",
+"score": 1.0,
+"guess": "نطنز"
+},
+"405": {
+"province": "isfahan",
+"en": "Chadegan",
+"fa": "چادگان",
+"score": 1.0,
+"guess": "چادگان"
+},
+"421": {
+"province": "isfahan",
+"en": "Golpayegan",
+"fa": "گلپایگان",
+"score": 1.0,
+"guess": "گلپایگان"
+},
+"16": {
+"province": "golestan",
+"en": "Azadshahr",
+"fa": "آزاد شهر",
+"score": 1.0,
+"guess": "آزاد شهر"
+},
+"21": {
+"province": "golestan",
+"en": "Aqqala",
+"fa": "آق قلا",
+"score": 1.0,
+"guess": "آق قلا"
+},
+"107": {
+"province": "golestan",
+"en": "Turkman",
+"fa": "ترکمن",
+"score": 1.0,
+"guess": "ترکمن"
+},
+"178": {
+"province": "golestan",
+"en": "Ramian",
+"fa": "رامیان",
+"score": 1.0,
+"guess": "رامیان"
+},
+"263": {
+"province": "golestan",
+"en": "Aliabad",
+"fa": "علی آباد",
+"score": 1.0,
+"guess": "علی آباد"
+},
+"304": {
+"province": "golestan",
+"en": "Kordkuy",
+"fa": "کردکوی",
+"score": 0.89,
+"guess": "کردکوی"
+},
+"309": {
+"province": "golestan",
+"en": "Kalaleh",
+"fa": "کلاله",
+"score": 1.0,
+"guess": "کلاله"
+},
+"339": {
+"province": "golestan",
+"en": "Maraveh Tapeh",
+"fa": "مراوه تپه",
+"score": 1.0,
+"guess": "مراوه تپه"
+},
+"365": {
+"province": "golestan",
+"en": "Minudasht",
+"fa": "مینودشت",
+"score": 0.91,
+"guess": "مینودشت"
+},
+"413": {
+"province": "golestan",
+"en": "Galikash",
+"fa": "گالیکش",
+"score": 1.0,
+"guess": "گالیکش"
+},
+"419": {
+"province": "golestan",
+"en": "Gorgan",
+"fa": "گرگان",
+"score": 1.0,
+"guess": "گرگان"
+},
+"422": {
+"province": "golestan",
+"en": "Gomishan",
+"fa": "گمیشان",
+"score": 1.0,
+"guess": "گمیشان"
+},
+"425": {
+"province": "golestan",
+"en": "Gonbad-e-Kavus",
+"fa": "گنبد کاووس",
+"score": 1.0,
+"guess": "گنبد کاووس"
+},
+"17": {
+"province": "gilan",
+"en": "Astara",
+"fa": "آستارا",
+"score": 1.0,
+"guess": "آستارا"
+},
+"18": {
+"province": "gilan",
+"en": "Astan-e-Ashrafieh",
+"fa": "آستانه اشرفیه",
+"score": 0.93,
+"guess": "آستانه اشرفیه"
+},
+"48": {
+"province": "gilan",
+"en": "Amlash",
+"fa": "املش",
+"score": 1.0,
+"guess": "املش"
+},
+"83": {
+"province": "gilan",
+"en": "Bandar-e-Anzali",
+"fa": "بندر انزلی",
+"score": 1.0,
+"guess": "بندر انزلی"
+},
+"183": {
+"province": "gilan",
+"en": "Rasht",
+"fa": "رشت",
+"score": 1.0,
+"guess": "رشت"
+},
+"185": {
+"province": "gilan",
+"en": "Rezvanshahr",
+"fa": "رضوانشهر",
+"score": 1.0,
+"guess": "رضوانشهر"
+},
+"189": {
+"province": "gilan",
+"en": "Rudbar",
+"fa": "رودبار",
+"score": 0.89,
+"guess": "رودبار"
+},
+"191": {
+"province": "gilan",
+"en": "Rudsar",
+"fa": "رودسر",
+"score": 0.89,
+"guess": "رودسر"
+},
+"230": {
+"province": "gilan",
+"en": "Siahkal",
+"fa": "سیاهکل",
+"score": 1.0,
+"guess": "سیاهکل"
+},
+"243": {
+"province": "gilan",
+"en": "Shaft",
+"fa": "شفت",
+"score": 1.0,
+"guess": "شفت"
+},
+"255": {
+"province": "gilan",
+"en": "Sowme'eh Sara",
+"fa": "صومعه سرا",
+"score": 1.0,
+"guess": "صومعه سرا"
+},
+"259": {
+"province": "gilan",
+"en": "Talesh",
+"fa": "طوالش",
+"score": 0.86,
+"guess": "طوالش"
+},
+"280": {
+"province": "gilan",
+"en": "Fuman",
+"fa": "فومن",
+"score": 0.86,
+"guess": "فومن"
+},
+"326": {
+"province": "gilan",
+"en": "Lahijan",
+"fa": "لاهیجان",
+"score": 1.0,
+"guess": "لاهیجان"
+},
+"330": {
+"province": "gilan",
+"en": "Langerud",
+"fa": "لنگرود",
+"score": 0.91,
+"guess": "لنگرود"
+},
+"331": {
+"province": "gilan",
+"en": "Masal",
+"fa": "ماسال",
+"score": 1.0,
+"guess": "ماسال"
+},
+"19": {
+"province": "markazi",
+"en": "Ashtian",
+"fa": "آشتیان",
+"score": 1.0,
+"guess": "آشتیان"
+},
+"27": {
+"province": "markazi",
+"en": "Arak",
+"fa": "اراک",
+"score": 1.0,
+"guess": "اراک"
+},
+"109": {
+"province": "markazi",
+"en": "Tafresh",
+"fa": "تفرش",
+"score": 1.0,
+"guess": "تفرش"
+},
+"140": {
+"province": "markazi",
+"en": "Khomein",
+"fa": "خمین",
+"score": 1.0,
+"guess": "خمین"
+},
+"144": {
+"province": "markazi",
+"en": "Khondab",
+"fa": "خنداب",
+"score": 1.0,
+"guess": "خنداب"
+},
+"162": {
+"province": "markazi",
+"en": "Delijan",
+"fa": "دلیجان",
+"score": 1.0,
+"guess": "دلیجان"
+},
+"199": {
+"province": "markazi",
+"en": "Zarandieh",
+"fa": "زرندیه",
+"score": 1.0,
+"guess": "زرندیه"
+},
+"207": {
+"province": "markazi",
+"en": "Saveh",
+"fa": "ساوه",
+"score": 1.0,
+"guess": "ساوه"
+},
+"238": {
+"province": "markazi",
+"en": "Shazand",
+"fa": "شازند",
+"score": 1.0,
+"guess": "شازند"
+},
+"270": {
+"province": "markazi",
+"en": "Farahan",
+"fa": "فراهان",
+"score": 1.0,
+"guess": "فراهان"
+},
+"311": {
+"province": "markazi",
+"en": "Komijan",
+"fa": "کمیجان",
+"score": 1.0,
+"guess": "کمیجان"
+},
+"336": {
+"province": "markazi",
+"en": "Mahallat",
+"fa": "محلات",
+"score": 1.0,
+"guess": "محلات"
+},
+"22": {
+"province": "mazandaran",
+"en": "Amol",
+"fa": "آمل",
+"score": 1.0,
+"guess": "آمل"
+},
+"59": {
+"province": "mazandaran",
+"en": "Babol",
+"fa": "بابل",
+"score": 1.0,
+"guess": "بابل"
+},
+"60": {
+"province": "mazandaran",
+"en": "Babolsar",
+"fa": "بابلسر",
+"score": 1.0,
+"guess": "بابلسر"
+},
+"90": {
+"province": "mazandaran",
+"en": "Behshahr",
+"fa": "بهشهر",
+"score": 1.0,
+"guess": "بهشهر"
+},
+"111": {
+"province": "mazandaran",
+"en": "Tonekabon",
+"fa": "تنکابن",
+"score": 1.0,
+"guess": "تنکابن"
+},
+"124": {
+"province": "mazandaran",
+"en": "Juybar",
+"fa": "جویبار",
+"score": 0.86,
+"guess": "جویبار"
+},
+"175": {
+"province": "mazandaran",
+"en": "Ramsar",
+"fa": "رامسر",
+"score": 1.0,
+"guess": "رامسر"
+},
+"204": {
+"province": "mazandaran",
+"en": "Sari",
+"fa": "ساری",
+"score": 1.0,
+"guess": "ساری"
+},
+"228": {
+"province": "mazandaran",
+"en": "Savadkuh-e-Shomali",
+"fa": "سوادکوه شمالی",
+"score": 0.94,
+"guess": "سوادکوه شمالی"
+},
+"229": {
+"province": "mazandaran",
+"en": "Savdkuh",
+"fa": "سواد کوه",
+"score": 0.91,
+"guess": "سواد کوه"
+},
+"235": {
+"province": "mazandaran",
+"en": "Simorgh",
+"fa": "سیمرغ",
+"score": 1.0,
+"guess": "سیمرغ"
+},
+"260": {
+"province": "mazandaran",
+"en": "Abbasabad",
+"fa": "عباس آباد",
+"score": 1.0,
+"guess": "عباس آباد"
+},
+"274": {
+"province": "mazandaran",
+"en": "Fereydunkenar",
+"fa": "فریدونکنار",
+"score": 0.93,
+"guess": "فریدونکنار"
+},
+"284": {
+"province": "mazandaran",
+"en": "Ghaemshahr",
+"fa": "قائم شهر",
+"score": 1.0,
+"guess": "قائم شهر"
+},
+"308": {
+"province": "mazandaran",
+"en": "Kelardasht",
+"fa": "کلاردشت",
+"score": 1.0,
+"guess": "کلاردشت"
+},
+"337": {
+"province": "mazandaran",
+"en": "Mahmudabad",
+"fa": "محمود آباد",
+"score": 0.92,
+"guess": "محمود آباد"
+},
+"360": {
+"province": "mazandaran",
+"en": "Miandorud",
+"fa": "میاندورود",
+"score": 0.83,
+"guess": "میاندورود"
+},
+"372": {
+"province": "mazandaran",
+"en": "Neka",
+"fa": "نکا",
+"score": 1.0,
+"guess": "نکا"
+},
+"376": {
+"province": "mazandaran",
+"en": "Nur",
+"fa": "نور",
+"score": 0.8,
+"guess": "نور"
+},
+"377": {
+"province": "mazandaran",
+"en": "Noshahr",
+"fa": "نوشهر",
+"score": 0.89,
+"guess": "نوشهر"
+},
+"407": {
+"province": "mazandaran",
+"en": "Chalus",
+"fa": "چالوس",
+"score": 0.86,
+"guess": "چالوس"
+},
+"420": {
+"province": "mazandaran",
+"en": "Galugah",
+"fa": "گلوگاه",
+"score": 0.89,
+"guess": "گلوگاه"
+},
+"24": {
+"province": "yazd",
+"en": "Abarkuh",
+"fa": "ابرکوه",
+"score": 0.89,
+"guess": "ابرکوه"
+},
+"30": {
+"province": "yazd",
+"en": "Ardekan",
+"fa": "اردکان",
+"score": 1.0,
+"guess": "اردکان"
+},
+"65": {
+"province": "yazd",
+"en": "Bafq",
+"fa": "بافق",
+"score": 1.0,
+"guess": "بافق"
+},
+"86": {
+"province": "yazd",
+"en": "Bahabad",
+"fa": "بهاباد",
+"score": 1.0,
+"guess": "بهاباد"
+},
+"108": {
+"province": "yazd",
+"en": "Taft",
+"fa": "تفت",
+"score": 1.0,
+"guess": "تفت"
+},
+"129": {
+"province": "yazd",
+"en": "Khatam",
+"fa": "خاتم",
+"score": 1.0,
+"guess": "خاتم"
+},
+"357": {
+"province": "yazd",
+"en": "Mehriz",
+"fa": "مهریز",
+"score": 1.0,
+"guess": "مهریز"
+},
+"362": {
+"province": "yazd",
+"en": "Meybod",
+"fa": "میبد",
+"score": 1.0,
+"guess": "میبد"
+},
+"394": {
+"province": "yazd",
+"en": "Yazd",
+"fa": "یزد",
+"score": 1.0,
+"guess": "یزد"
+},
+"25": {
+"province": "zanjan",
+"en": "Abhar",
+"fa": "ابهر",
+"score": 1.0,
+"guess": "ابهر"
+},
+"55": {
+"province": "zanjan",
+"en": "Ijrud",
+"fa": "ایجرود",
+"score": 0.86,
+"guess": "ایجرود"
+},
+"132": {
+"province": "zanjan",
+"en": "Khodabandeh",
+"fa": "خدابنده",
+"score": 1.0,
+"guess": "خدابنده"
+},
+"136": {
+"province": "zanjan",
+"en": "Khoramdareh",
+"fa": "خرمدره",
+"score": 1.0,
+"guess": "خرمدره"
+},
+"201": {
+"province": "zanjan",
+"en": "Zanjan",
+"fa": "زنجان",
+"score": 1.0,
+"guess": "زنجان"
+},
+"222": {
+"province": "zanjan",
+"en": "Soltanieh",
+"fa": "سلطانیه",
+"score": 1.0,
+"guess": "سلطانیه"
+},
+"256": {
+"province": "zanjan",
+"en": "Tarom",
+"fa": "طارم",
+"score": 1.0,
+"guess": "طارم"
+},
+"334": {
+"province": "zanjan",
+"en": "Mahneshan",
+"fa": "ماهنشان",
+"score": 1.0,
+"guess": "ماهنشان"
+},
+"26": {
+"province": "hormozgan",
+"en": "Abumusa",
+"fa": "ابوموسی",
+"score": 0.75,
+"guess": "ابوموسی"
+},
+"76": {
+"province": "hormozgan",
+"en": "Bastak",
+"fa": "بستک",
+"score": 1.0,
+"guess": "بستک"
+},
+"77": {
+"province": "hormozgan",
+"en": "Bashagard",
+"fa": "بشاگرد",
+"score": 1.0,
+"guess": "بشاگرد"
+},
+"82": {
+"province": "hormozgan",
+"en": "Bandar-e-Lengeh",
+"fa": "بندرلنگه",
+"score": 1.0,
+"guess": "بندرلنگه"
+},
+"84": {
+"province": "hormozgan",
+"en": "Bandar-e-Abbas",
+"fa": "بندرعباس",
+"score": 1.0,
+"guess": "بندرعباس"
+},
+"118": {
+"province": "hormozgan",
+"en": "Jask",
+"fa": "جاسک",
+"score": 1.0,
+"guess": "جاسک"
+},
+"127": {
+"province": "hormozgan",
+"en": "Hajiabad",
+"fa": "حاجی آباد",
+"score": 1.0,
+"guess": "حاجی آباد"
+},
+"142": {
+"province": "hormozgan",
+"en": "Khamir",
+"fa": "خمیر",
+"score": 1.0,
+"guess": "خمیر"
+},
+"188": {
+"province": "hormozgan",
+"en": "Rudan",
+"fa": "رودان",
+"score": 0.86,
+"guess": "رودان"
+},
+"234": {
+"province": "hormozgan",
+"en": "Sirik",
+"fa": "سیریک",
+"score": 1.0,
+"guess": "سیریک"
+},
+"290": {
+"province": "hormozgan",
+"en": "Qeshm",
+"fa": "قشم",
+"score": 1.0,
+"guess": "قشم"
+},
+"364": {
+"province": "hormozgan",
+"en": "Minab",
+"fa": "میناب",
+"score": 1.0,
+"guess": "میناب"
+},
+"396": {
+"province": "hormozgan",
+"en": "Parsian",
+"fa": "پارسیان",
+"score": 1.0,
+"guess": "پارسیان"
+},
+"28": {
+"province": "ardabil",
+"en": "Ardebil",
+"fa": "اردبیل",
+"score": 1.0,
+"guess": "اردبیل"
+},
+"100": {
+"province": "ardabil",
+"en": "Bilehsavar",
+"fa": "بیله سوار",
+"score": 1.0,
+"guess": "بیله سوار"
+},
+"138": {
+"province": "ardabil",
+"en": "Kahlkhal",
+"fa": "خلخال",
+"score": 0.67,
+"guess": "خلخال"
+},
+"217": {
+"province": "ardabil",
+"en": "Sareyn",
+"fa": "سرعین",
+"score": 1.0,
+"guess": "سرعین"
+},
+"318": {
+"province": "ardabil",
+"en": "Kosar",
+"fa": "کوثر",
+"score": 0.86,
+"guess": "کوثر"
+},
+"345": {
+"province": "ardabil",
+"en": "Meshkinshahr",
+"fa": "مشگین شهر",
+"score": 0.86,
+"guess": "مشگین شهر"
+},
+"373": {
+"province": "ardabil",
+"en": "Namin",
+"fa": "نمین",
+"score": 1.0,
+"guess": "نمین"
+},
+"379": {
+"province": "ardabil",
+"en": "Nir",
+"fa": "نیر",
+"score": 1.0,
+"guess": "نیر"
+},
+"395": {
+"province": "ardabil",
+"en": "Parsabad",
+"fa": "پارس آباد",
+"score": 1.0,
+"guess": "پارس آباد"
+},
+"418": {
+"province": "ardabil",
+"en": "Garmi",
+"fa": "گرمی",
+"score": 1.0,
+"guess": "گرمی"
+},
+"31": {
+"province": "chaharmahal",
+"en": "Ardal",
+"fa": "اردل",
+"score": 1.0,
+"guess": "اردل"
+},
+"74": {
+"province": "chaharmahal",
+"en": "Borujen",
+"fa": "بروجن",
+"score": 0.89,
+"guess": "بروجن"
+},
+"80": {
+"province": "chaharmahal",
+"en": "Ben",
+"fa": "بن",
+"score": 1.0,
+"guess": "بن"
+},
+"205": {
+"province": "chaharmahal",
+"en": "Saman",
+"fa": "سامان",
+"score": 1.0,
+"guess": "سامان"
+},
+"247": {
+"province": "chaharmahal",
+"en": "Sharekurd",
+"fa": "شهر کرد",
+"score": 0.91,
+"guess": "شهر کرد"
+},
+"265": {
+"province": "chaharmahal",
+"en": "Farsan",
+"fa": "فارسان",
+"score": 1.0,
+"guess": "فارسان"
+},
+"321": {
+"province": "chaharmahal",
+"en": "Kuhrang",
+"fa": "کوهرنگ",
+"score": 0.91,
+"guess": "کوهرنگ"
+},
+"322": {
+"province": "chaharmahal",
+"en": "Kiar",
+"fa": "کیار",
+"score": 1.0,
+"guess": "کیار"
+},
+"327": {
+"province": "chaharmahal",
+"en": "Lordegan",
+"fa": "لردگان",
+"score": 1.0,
+"guess": "لردگان"
+},
+"32": {
+"province": "kerman",
+"en": "Arzuiyeh",
+"fa": "ارزوئیه",
+"score": 0.86,
+"guess": "ارزوئیه"
+},
+"50": {
+"province": "kerman",
+"en": "Anar",
+"fa": "انار",
+"score": 1.0,
+"guess": "انار"
+},
+"64": {
+"province": "kerman",
+"en": "Baft",
+"fa": "بافت",
+"score": 1.0,
+"guess": "بافت"
+},
+"72": {
+"province": "kerman",
+"en": "Bardsir",
+"fa": "بردسیر",
+"score": 1.0,
+"guess": "بردسیر"
+},
+"79": {
+"province": "kerman",
+"en": "Bam",
+"fa": "بم",
+"score": 1.0,
+"guess": "بم"
+},
+"126": {
+"province": "kerman",
+"en": "Jiroft",
+"fa": "جیرفت",
+"score": 1.0,
+"guess": "جیرفت"
+},
+"173": {
+"province": "kerman",
+"en": "Rabor",
+"fa": "رابر",
+"score": 1.0,
+"guess": "رابر"
+},
+"179": {
+"province": "kerman",
+"en": "Ravar",
+"fa": "راور",
+"score": 1.0,
+"guess": "راور"
+},
+"186": {
+"province": "kerman",
+"en": "Rafsanjan",
+"fa": "رفسنجان",
+"score": 1.0,
+"guess": "رفسنجان"
+},
+"190": {
+"province": "kerman",
+"en": "Rudbar-e-Jonub",
+"fa": "رودبار جنوب",
+"score": 0.88,
+"guess": "رودبار جنوب"
+},
+"193": {
+"province": "kerman",
+"en": "Rigan",
+"fa": "ریگان",
+"score": 1.0,
+"guess": "ریگان"
+},
+"198": {
+"province": "kerman",
+"en": "Zarand",
+"fa": "زرند",
+"score": 1.0,
+"guess": "زرند"
+},
+"232": {
+"province": "kerman",
+"en": "Sirjan",
+"fa": "سیرجان",
+"score": 1.0,
+"guess": "سیرجان"
+},
+"245": {
+"province": "kerman",
+"en": "Shahr-e-Babak",
+"fa": "شهر بابک",
+"score": 1.0,
+"guess": "شهر بابک"
+},
+"264": {
+"province": "kerman",
+"en": "Anbarabad",
+"fa": "عنبر آباد",
+"score": 1.0,
+"guess": "عنبر آباد"
+},
+"267": {
+"province": "kerman",
+"en": "Faryab",
+"fa": "فاریاب",
+"score": 1.0,
+"guess": "فاریاب"
+},
+"279": {
+"province": "kerman",
+"en": "Fahraj",
+"fa": "فهرج",
+"score": 1.0,
+"guess": "فهرج"
+},
+"293": {
+"province": "kerman",
+"en": "Ghalehganj",
+"fa": "قلعه گنج",
+"score": 1.0,
+"guess": "قلعه گنج"
+},
+"305": {
+"province": "kerman",
+"en": "Kerman",
+"fa": "کرمان",
+"score": 1.0,
+"guess": "کرمان"
+},
+"315": {
+"province": "kerman",
+"en": "Kahnuj",
+"fa": "کهنوج",
+"score": 0.89,
+"guess": "کهنوج"
+},
+"319": {
+"province": "kerman",
+"en": "Kuhbanan",
+"fa": "کوهبنان",
+"score": 0.89,
+"guess": "کوهبنان"
+},
+"351": {
+"province": "kerman",
+"en": "Manujan",
+"fa": "منوجان",
+"score": 0.89,
+"guess": "منوجان"
+},
+"368": {
+"province": "kerman",
+"en": "Narmashir",
+"fa": "نرماشیر",
+"score": 1.0,
+"guess": "نرماشیر"
+},
+"35": {
+"province": "lorestan",
+"en": "Azna",
+"fa": "ازنا",
+"score": 1.0,
+"guess": "ازنا"
+},
+"47": {
+"province": "lorestan",
+"en": "Aligudarz",
+"fa": "الیگودرز",
+"score": 0.91,
+"guess": "الیگودرز"
+},
+"73": {
+"province": "lorestan",
+"en": "Borujerd",
+"fa": "بروجرد",
+"score": 0.91,
+"guess": "بروجرد"
+},
+"134": {
+"province": "lorestan",
+"en": "Khoramabad",
+"fa": "خرم آباد",
+"score": 1.0,
+"guess": "خرم آباد"
+},
+"161": {
+"province": "lorestan",
+"en": "Delfan",
+"fa": "دلفان",
+"score": 1.0,
+"guess": "دلفان"
+},
+"168": {
+"province": "lorestan",
+"en": "Doreh",
+"fa": "دوره",
+"score": 0.86,
+"guess": "دوره"
+},
+"169": {
+"province": "lorestan",
+"en": "Dorud",
+"fa": "دورود",
+"score": 0.75,
+"guess": "دورود"
+},
+"192": {
+"province": "lorestan",
+"en": "Rumeshkhan",
+"fa": "رومشکان",
+"score": 0.73,
+"guess": "رومشکان"
+},
+"221": {
+"province": "lorestan",
+"en": "Selseleh",
+"fa": "سلسله",
+"score": 1.0,
+"guess": "سلسله"
+},
+"320": {
+"province": "lorestan",
+"en": "Kuhdasht",
+"fa": "کوهدشت",
+"score": 0.91,
+"guess": "کوهدشت"
+},
+"401": {
+"province": "lorestan",
+"en": "Pol-e-Dokhtar",
+"fa": "پلدختر",
+"score": 1.0,
+"guess": "پلدختر"
+},
+"37": {
+"province": "hamadan",
+"en": "Asadabad",
+"fa": "اسد آباد",
+"score": 1.0,
+"guess": "اسد آباد"
+},
+"87": {
+"province": "hamadan",
+"en": "Bahar",
+"fa": "بهار",
+"score": 1.0,
+"guess": "بهار"
+},
+"114": {
+"province": "hamadan",
+"en": "Tuyserkan",
+"fa": "تویسرکان",
+"score": 0.91,
+"guess": "تویسرکان"
+},
+"181": {
+"province": "hamadan",
+"en": "Razan",
+"fa": "رزن",
+"score": 1.0,
+"guess": "رزن"
+},
+"268": {
+"province": "hamadan",
+"en": "Famenin",
+"fa": "فامنین",
+"score": 1.0,
+"guess": "فامنین"
+},
+"302": {
+"province": "hamadan",
+"en": "Kabutarahang",
+"fa": "کبودرآهنگ",
+"score": 0.8,
+"guess": "کبودرآهنگ"
+},
+"347": {
+"province": "hamadan",
+"en": "Malayer",
+"fa": "ملایر",
+"score": 1.0,
+"guess": "ملایر"
+},
+"374": {
+"province": "hamadan",
+"en": "Nahavand",
+"fa": "نهاوند",
+"score": 1.0,
+"guess": "نهاوند"
+},
+"388": {
+"province": "hamadan",
+"en": "Hamedan",
+"fa": "همدان",
+"score": 1.0,
+"guess": "همدان"
+},
+"39": {
+"province": "kermanshah",
+"en": "Eslamabad-e Gharb",
+"fa": "اسلام آباد غرب",
+"score": 1.0,
+"guess": "اسلام آباد غرب"
+},
+"116": {
+"province": "kermanshah",
+"en": "Salas-e Babajani",
+"fa": "ثلاث باباجانی",
+"score": 1.0,
+"guess": "ثلاث باباجانی"
+},
+"123": {
+"province": "kermanshah",
+"en": "Javanrud",
+"fa": "جوانرود",
+"score": 0.91,
+"guess": "جوانرود"
+},
+"152": {
+"province": "kermanshah",
+"en": "Dalahu",
+"fa": "دالاهو",
+"score": 0.86,
+"guess": "دالاهو"
+},
+"187": {
+"province": "kermanshah",
+"en": "Ravansar",
+"fa": "روانسر",
+"score": 1.0,
+"guess": "روانسر"
+},
+"220": {
+"province": "kermanshah",
+"en": "Sarpol-e-Zahab",
+"fa": "سر پل ذهاب",
+"score": 1.0,
+"guess": "سر پل ذهاب"
+},
+"226": {
+"province": "kermanshah",
+"en": "Sonqor",
+"fa": "سنقر",
+"score": 1.0,
+"guess": "سنقر"
+},
+"254": {
+"province": "kermanshah",
+"en": "Sahneh",
+"fa": "صحنه",
+"score": 1.0,
+"guess": "صحنه"
+},
+"291": {
+"province": "kermanshah",
+"en": "Qasr-e-Shirin",
+"fa": "قصر شیرین",
+"score": 1.0,
+"guess": "قصر شیرین"
+},
+"306": {
+"province": "kermanshah",
+"en": "Kermanshah",
+"fa": "کرمانشاه",
+"score": 1.0,
+"guess": "کرمانشاه"
+},
+"314": {
+"province": "kermanshah",
+"en": "kangavar",
+"fa": "کنگاور",
+"score": 1.0,
+"guess": "کنگاور"
+},
+"384": {
+"province": "kermanshah",
+"en": "Harsin",
+"fa": "هرسین",
+"score": 1.0,
+"guess": "هرسین"
+},
+"426": {
+"province": "kermanshah",
+"en": "Gilan-e-Gharb",
+"fa": "گیلانغرب",
+"score": 1.0,
+"guess": "گیلانغرب"
+},
+"40": {
+"province": "tehran",
+"en": "Islamshahr",
+"fa": "اسلامشهر",
+"score": 1.0,
+"guess": "اسلامشهر"
+},
+"88": {
+"province": "tehran",
+"en": "Baharestan",
+"fa": "بهارستان",
+"score": 1.0,
+"guess": "بهارستان"
+},
+"113": {
+"province": "tehran",
+"en": "Tehran",
+"fa": "تهران",
+"score": 1.0,
+"guess": "تهران"
+},
+"164": {
+"province": "tehran",
+"en": "Damavand",
+"fa": "دماوند",
+"score": 1.0,
+"guess": "دماوند"
+},
+"180": {
+"province": "tehran",
+"en": "Robatkarim",
+"fa": "رباط کریم",
+"score": 1.0,
+"guess": "رباط کریم"
+},
+"194": {
+"province": "tehran",
+"en": "Rey",
+"fa": "ری",
+"score": 1.0,
+"guess": "ری"
+},
+"244": {
+"province": "tehran",
+"en": "Shemiranat",
+"fa": "شمیرانات",
+"score": 1.0,
+"guess": "شمیرانات"
+},
+"248": {
+"province": "tehran",
+"en": "Shahriar",
+"fa": "شهریار",
+"score": 1.0,
+"guess": "شهریار"
+},
+"282": {
+"province": "tehran",
+"en": "Firuzkuh",
+"fa": "فیروز کوه",
+"score": 0.83,
+"guess": "فیروز کوه"
+},
+"286": {
+"province": "tehran",
+"en": "Qods",
+"fa": "قدس",
+"score": 1.0,
+"guess": "قدس"
+},
+"288": {
+"province": "tehran",
+"en": "Gharchak",
+"fa": "قرچک",
+"score": 1.0,
+"guess": "قرچک"
+},
+"346": {
+"province": "tehran",
+"en": "Malard",
+"fa": "ملارد",
+"score": 1.0,
+"guess": "ملارد"
+},
+"392": {
+"province": "tehran",
+"en": "Varamin",
+"fa": "ورامین",
+"score": 1.0,
+"guess": "ورامین"
+},
+"398": {
+"province": "tehran",
+"en": "Pakdasht",
+"fa": "پاکدشت",
+"score": 1.0,
+"guess": "پاکدشت"
+},
+"404": {
+"province": "tehran",
+"en": "Pishva",
+"fa": "پیشوا",
+"score": 1.0,
+"guess": "پیشوا"
+},
+"41": {
+"province": "alborz",
+"en": "Eshtehard",
+"fa": "اشتهارد",
+"score": 1.0,
+"guess": "اشتهارد"
+},
+"206": {
+"province": "alborz",
+"en": "Savojbolagh",
+"fa": "ساوجبلاغ",
+"score": 1.0,
+"guess": "ساوجبلاغ"
+},
+"257": {
+"province": "alborz",
+"en": "Taleghan",
+"fa": "طالقان",
+"score": 1.0,
+"guess": "طالقان"
+},
+"303": {
+"province": "alborz",
+"en": "Karaj",
+"fa": "کرج",
+"score": 1.0,
+"guess": "کرج"
+},
+"370": {
+"province": "alborz",
+"en": "Nazarabad",
+"fa": "نظر آباد",
+"score": 1.0,
+"guess": "نظر آباد"
+},
+"57": {
+"province": "sistan",
+"en": "Iranshahr",
+"fa": "ایرانشهر",
+"score": 1.0,
+"guess": "ایرانشهر"
+},
+"130": {
+"province": "sistan",
+"en": "Khash",
+"fa": "خاش",
+"score": 1.0,
+"guess": "خاش"
+},
+"163": {
+"province": "sistan",
+"en": "Dalagan",
+"fa": "دلگان",
+"score": 1.0,
+"guess": "دلگان"
+},
+"195": {
+"province": "sistan",
+"en": "Zabol",
+"fa": "زابل",
+"score": 1.0,
+"guess": "زابل"
+},
+"196": {
+"province": "sistan",
+"en": "Zahedan",
+"fa": "زاهدان",
+"score": 1.0,
+"guess": "زاهدان"
+},
+"202": {
+"province": "sistan",
+"en": "Zahak",
+"fa": "زهک",
+"score": 1.0,
+"guess": "زهک"
+},
+"210": {
+"province": "sistan",
+"en": "Saravan",
+"fa": "سراوان",
+"score": 1.0,
+"guess": "سراوان"
+},
+"212": {
+"province": "sistan",
+"en": "Sarbaz",
+"fa": "سرباز",
+"score": 1.0,
+"guess": "سرباز"
+},
+"231": {
+"province": "sistan",
+"en": "Sib and Suran",
+"fa": "سیب سوران",
+"score": 0.77,
+"guess": "سیب سوران"
+},
+"278": {
+"province": "sistan",
+"en": "Fanuj",
+"fa": "فنوج",
+"score": 0.86,
+"guess": "فنوج"
+},
+"292": {
+"province": "sistan",
+"en": "Qasr-e-Ghand",
+"fa": "قصرقند",
+"score": 1.0,
+"guess": "قصرقند"
+},
+"312": {
+"province": "sistan",
+"en": "Konarak",
+"fa": "کنارک",
+"score": 1.0,
+"guess": "کنارک"
+},
+"356": {
+"province": "sistan",
+"en": "Mehrestan",
+"fa": "مهرستان",
+"score": 1.0,
+"guess": "مهرستان"
+},
+"363": {
+"province": "sistan",
+"en": "Mirjaveh",
+"fa": "میرجاوه",
+"score": 1.0,
+"guess": "میرجاوه"
+},
+"381": {
+"province": "sistan",
+"en": "Nikshahr",
+"fa": "نیک شهر",
+"score": 1.0,
+"guess": "نیک شهر"
+},
+"382": {
+"province": "sistan",
+"en": "Nimruz",
+"fa": "نیمروز",
+"score": 0.89,
+"guess": "نیمروز"
+},
+"383": {
+"province": "sistan",
+"en": "Hamun",
+"fa": "هامون",
+"score": 0.86,
+"guess": "هامون"
+},
+"391": {
+"province": "sistan",
+"en": "Hirmand",
+"fa": "هیرمند",
+"score": 1.0,
+"guess": "هیرمند"
+},
+"408": {
+"province": "sistan",
+"en": "Chabahar",
+"fa": "چاه بهار",
+"score": 0.89,
+"guess": "چاه بهار"
+},
+"61": {
+"province": "razavi-khorasan",
+"en": "Bakharz",
+"fa": "باخرز",
+"score": 1.0,
+"guess": "باخرز"
+},
+"67": {
+"province": "razavi-khorasan",
+"en": "Bajestan",
+"fa": "بجستان",
+"score": 1.0,
+"guess": "بجستان"
+},
+"71": {
+"province": "razavi-khorasan",
+"en": "Bardaskan",
+"fa": "بردسکن",
+"score": 1.0,
+"guess": "بردسکن"
+},
+"101": {
+"province": "razavi-khorasan",
+"en": "Binalud",
+"fa": "بینالود",
+"score": 0.89,
+"guess": "بینالود"
+},
+"103": {
+"province": "razavi-khorasan",
+"en": "Taybad",
+"fa": "تایباد",
+"score": 1.0,
+"guess": "تایباد"
+},
+"105": {
+"province": "razavi-khorasan",
+"en": "Torbat-e-jam",
+"fa": "تربت جام",
+"score": 1.0,
+"guess": "تربت جام"
+},
+"106": {
+"province": "razavi-khorasan",
+"en": "Torbat-e-Heydarieh",
+"fa": "تربت حیدریه",
+"score": 1.0,
+"guess": "تربت حیدریه"
+},
+"119": {
+"province": "razavi-khorasan",
+"en": "Joghatai",
+"fa": "جغتای",
+"score": 1.0,
+"guess": "جغتای"
+},
+"125": {
+"province": "razavi-khorasan",
+"en": "Jowayin",
+"fa": "جوین",
+"score": 1.0,
+"guess": "جوین"
+},
+"139": {
+"province": "razavi-khorasan",
+"en": "Khalilabad",
+"fa": "خلیل آباد",
+"score": 1.0,
+"guess": "خلیل آباد"
+},
+"145": {
+"province": "razavi-khorasan",
+"en": "Khaf",
+"fa": "خواف",
+"score": 0.8,
+"guess": "خواف"
+},
+"149": {
+"province": "razavi-khorasan",
+"en": "Khoshab",
+"fa": "خوشاب",
+"score": 0.86,
+"guess": "خوشاب"
+},
+"154": {
+"province": "razavi-khorasan",
+"en": "Davarzan",
+"fa": "داورزن",
+"score": 1.0,
+"guess": "داورزن"
+},
+"156": {
+"province": "razavi-khorasan",
+"en": "Dargaz",
+"fa": "درگز",
+"score": 1.0,
+"guess": "درگز"
+},
+"184": {
+"province": "razavi-khorasan",
+"en": "Roshtkhar",
+"fa": "رشتخوار",
+"score": 0.91,
+"guess": "رشتخوار"
+},
+"197": {
+"province": "razavi-khorasan",
+"en": "Zaveh",
+"fa": "زاوه",
+"score": 1.0,
+"guess": "زاوه"
+},
+"208": {
+"province": "razavi-khorasan",
+"en": "Sabzevar",
+"fa": "سبزوار",
+"score": 1.0,
+"guess": "سبزوار"
+},
+"214": {
+"province": "razavi-khorasan",
+"en": "Sarakhs",
+"fa": "سرخس",
+"score": 1.0,
+"guess": "سرخس"
+},
+"275": {
+"province": "razavi-khorasan",
+"en": "Fariman",
+"fa": "فریمان",
+"score": 1.0,
+"guess": "فریمان"
+},
+"283": {
+"province": "razavi-khorasan",
+"en": "Firuzeh",
+"fa": "فیروزه",
+"score": 0.89,
+"guess": "فیروزه"
+},
+"295": {
+"province": "razavi-khorasan",
+"en": "Quchan",
+"fa": "قوچان",
+"score": 0.86,
+"guess": "قوچان"
+},
+"300": {
+"province": "razavi-khorasan",
+"en": "Kashmar",
+"fa": "کاشمر",
+"score": 1.0,
+"guess": "کاشمر"
+},
+"307": {
+"province": "razavi-khorasan",
+"en": "Kalat",
+"fa": "کلات",
+"score": 1.0,
+"guess": "کلات"
+},
+"344": {
+"province": "razavi-khorasan",
+"en": "Mashhad",
+"fa": "مشهد",
+"score": 1.0,
+"guess": "مشهد"
+},
+"352": {
+"province": "razavi-khorasan",
+"en": "Mahvelat",
+"fa": "مه ولات",
+"score": 1.0,
+"guess": "مه ولات"
+},
+"380": {
+"province": "razavi-khorasan",
+"en": "Neyshabur",
+"fa": "نیشابور",
+"score": 0.89,
+"guess": "نیشابور"
+},
+"412": {
+"province": "razavi-khorasan",
+"en": "Chenaran",
+"fa": "چناران",
+"score": 1.0,
+"guess": "چناران"
+},
+"423": {
+"province": "razavi-khorasan",
+"en": "Gonabad",
+"fa": "گناباد",
+"score": 1.0,
+"guess": "گناباد"
+},
+"62": {
+"province": "kohgiluyeh",
+"en": "Basht",
+"fa": "باشت",
+"score": 1.0,
+"guess": "باشت"
+},
+"91": {
+"province": "kohgiluyeh",
+"en": "Bahmai",
+"fa": "بهمئی",
+"score": 1.0,
+"guess": "بهمئی"
+},
+"97": {
+"province": "kohgiluyeh",
+"en": "Buyerahmad",
+"fa": "بویر احمد",
+"score": 0.91,
+"guess": "بویر احمد"
+},
+"165": {
+"province": "kohgiluyeh",
+"en": "Dena",
+"fa": "دنا",
+"score": 1.0,
+"guess": "دنا"
+},
+"316": {
+"province": "kohgiluyeh",
+"en": "Kohkiluyeh",
+"fa": "کهگیلویه",
+"score": 0.73,
+"guess": "کهگیلویه"
+},
+"329": {
+"province": "kohgiluyeh",
+"en": "Landeh",
+"fa": "لنده",
+"score": 1.0,
+"guess": "لنده"
+},
+"410": {
+"province": "kohgiluyeh",
+"en": "Charam",
+"fa": "چرام",
+"score": 1.0,
+"guess": "چرام"
+},
+"427": {
+"province": "kohgiluyeh",
+"en": "Gachsaran",
+"fa": "گچساران",
+"score": 1.0,
+"guess": "گچساران"
+},
+"78": {
+"province": "south-khorasan",
+"en": "Boshruyeh",
+"fa": "بشرویه",
+"score": 0.89,
+"guess": "بشرویه"
+},
+"99": {
+"province": "south-khorasan",
+"en": "Birjand",
+"fa": "بیرجند",
+"score": 1.0,
+"guess": "بیرجند"
+},
+"148": {
+"province": "south-khorasan",
+"en": "Khusf",
+"fa": "خوسف",
+"score": 0.86,
+"guess": "خوسف"
+},
+"155": {
+"province": "south-khorasan",
+"en": "Darmian",
+"fa": "درمیان",
+"score": 1.0,
+"guess": "درمیان"
+},
+"203": {
+"province": "south-khorasan",
+"en": "Zirkuh",
+"fa": "زیرکوه",
+"score": 0.89,
+"guess": "زیرکوه"
+},
+"211": {
+"province": "south-khorasan",
+"en": "Sarayan",
+"fa": "سرایان",
+"score": 1.0,
+"guess": "سرایان"
+},
+"213": {
+"province": "south-khorasan",
+"en": "Sarbisheh",
+"fa": "سربیشه",
+"score": 1.0,
+"guess": "سربیشه"
+},
+"258": {
+"province": "south-khorasan",
+"en": "Tabas",
+"fa": "طبس",
+"score": 1.0,
+"guess": "طبس"
+},
+"271": {
+"province": "south-khorasan",
+"en": "Ferdows",
+"fa": "فردوس",
+"score": 1.0,
+"guess": "فردوس"
+},
+"285": {
+"province": "south-khorasan",
+"en": "Ghaenat",
+"fa": "قائنات",
+"score": 1.0,
+"guess": "قائنات"
+},
+"375": {
+"province": "south-khorasan",
+"en": "Nehbandan",
+"fa": "نهبندان",
+"score": 1.0,
+"guess": "نهبندان"
+},
+"95": {
+"province": "bushehr",
+"en": "Bushehr",
+"fa": "بوشهر",
+"score": 0.89,
+"guess": "بوشهر"
+},
+"112": {
+"province": "bushehr",
+"en": "Tangestan",
+"fa": "تنگستان",
+"score": 1.0,
+"guess": "تنگستان"
+},
+"121": {
+"province": "bushehr",
+"en": "Jam",
+"fa": "جم",
+"score": 1.0,
+"guess": "جم"
+},
+"159": {
+"province": "bushehr",
+"en": "Dashtestan",
+"fa": "دشتستان",
+"score": 1.0,
+"guess": "دشتستان"
+},
+"160": {
+"province": "bushehr",
+"en": "Dashti",
+"fa": "دشتی",
+"score": 1.0,
+"guess": "دشتی"
+},
+"170": {
+"province": "bushehr",
+"en": "Deylam",
+"fa": "دیلم",
+"score": 1.0,
+"guess": "دیلم"
+},
+"172": {
+"province": "bushehr",
+"en": "Deyr",
+"fa": "دیر",
+"score": 1.0,
+"guess": "دیر"
+},
+"262": {
+"province": "bushehr",
+"en": "Asaluyeh",
+"fa": "عسلویه",
+"score": 0.86,
+"guess": "عسلویه"
+},
+"313": {
+"province": "bushehr",
+"en": "Kangan",
+"fa": "کنگان",
+"score": 1.0,
+"guess": "کنگان"
+},
+"424": {
+"province": "bushehr",
+"en": "Genaveh",
+"fa": "گناوه",
+"score": 1.0,
+"guess": "گناوه"
+},
+"294": {
+"province": "qom",
+"en": "Qom",
+"fa": "قم",
+"score": 1.0,
+"guess": "قم"
+}
+}

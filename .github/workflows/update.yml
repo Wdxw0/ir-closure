@@ -1,0 +1,71 @@
+name: Update and publish
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # every 10 minutes (GitHub may delay it a few minutes)
+  workflow_dispatch:             # lets you press "Run workflow" by hand
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # posts already fetched last time, so each run only downloads the newest page of each channel
+      - name: Restore posts cache
+        uses: actions/cache/restore@v4
+        with:
+          path: posts_cache.json
+          key: posts-${{ github.run_id }}
+          restore-keys: posts-
+
+      - name: Train the classifier
+        run: python train_model.py
+
+      - name: Fetch, extract, build statuses
+        run: python update_status.py --pages 6
+
+      - name: Save posts cache
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: posts_cache.json
+          key: posts-${{ github.run_id }}
+
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp index.html fonts.css map_data.js counties_data.js search_data.js statuses.js statuses.json _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

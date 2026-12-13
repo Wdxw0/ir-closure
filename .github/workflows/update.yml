@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"      # every 10 minutes (GitHub may delay it a few minutes)
   workflow_dispatch:             # lets you press "Run workflow" by hand
+    inputs:
+      backfill:
+        description: "Also fetch the last 10 days of posts (use once if older closures are missing)"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -19,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -35,21 +40,26 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: posts_cache.json
-          key: posts-${{ github.run_id }}
-          restore-keys: posts-
+          key: posts2-${{ github.run_id }}
+          restore-keys: posts2-
 
       - name: Train the classifier
         run: python train_model.py
 
       - name: Fetch, extract, build statuses
-        run: python update_status.py --pages 6
+        run: |
+          if [ "${{ inputs.backfill }}" = "true" ]; then
+            python update_status.py --pages 120 --days 10
+          else
+            python update_status.py --pages 40
+          fi
 
       - name: Save posts cache
         uses: actions/cache/save@v4
         if: always()
         with:
           path: posts_cache.json
-          key: posts-${{ github.run_id }}
+          key: posts2-${{ github.run_id }}
 
       - name: Collect the site files
         run: |

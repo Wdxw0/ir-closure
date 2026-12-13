@@ -188,7 +188,7 @@ def run_once(a, now=None):
         now = now or datetime(2026, 12, 7, 9, 0)
     else:
         posts = load_cache()
-        cutoff = (tehran_now() - timedelta(days=3)).strftime("%Y-%m-%d %H:%M")
+        cutoff = (tehran_now() - timedelta(days=a.days)).strftime("%Y-%m-%d %H:%M")
         src = load_sources()
         chans = list(dict.fromkeys(a.channel or src.get("telegram", [])))
         configured = list(chans)
@@ -237,6 +237,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", action="append")
     ap.add_argument("--pages", type=int, default=40, help="max pages per run (stops at 3 days back)")
+    ap.add_argument("--days", type=float, default=3, help="how far back to fetch when the saved posts do not reach that far (use 10 for a one-time backfill)")
     ap.add_argument("--model", default="model.joblib")
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--loop", type=float, default=0, help="minutes between updates")

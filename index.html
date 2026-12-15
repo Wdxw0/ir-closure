@@ -267,7 +267,7 @@
 <script src="map_data.js"></script>
 <script src="counties_data.js"></script>
 <script src="search_data.js"></script>
-<script src="statuses.js"></script>
+<script>document.write('<script src="statuses.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>   <!-- fresh data every minute: no stale browser/CDN copy -->
 <script>
 const T = {
   en: {

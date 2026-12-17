@@ -298,7 +298,7 @@ PENDING_RE = re.compile(
     r"تصمیم ?(?:گیری|نهایی).{0,40}(?:خواهد|می ?شود)|منتظر|"
     r"نظر ?سنجی|\u061f|\?|انتظار\s+(?:تایید|تأیید|تاییدیه|ابلاغ)|"
     r"اختیار\s+تصمیم|به\s+عهده|بر\s+عهده|گرمایشی|"
-    r"کلاسا|اینترنت\s+رایگان|تابع\s+(?:تصمیم|مصوب)|احتمال\s+(?:\d+\s*درصد\S*\s+)?(?:تعطیلی|غیر ?حضوری|مجازی|ادامه|تمدید)|محتمل|هنوز|مشخص\s+نیست|بلاتکلیف|"
+    r"کلاسا|اینترنت[^.\n]{0,150}رایگان|رایگان[^.\n]{0,50}شاد|بستگی\s+دارد|انتخاب\s+دولت|مترمکعب|دور\s*کار|مادران\s+شاغل|تابع\s+(?:تصمیم|مصوب)|احتمال\s+(?:\d+\s*درصد\S*\s+)?(?:تعطیلی|غیر ?حضوری|مجازی|ادامه|تمدید)|محتمل|هنوز|مشخص\s+نیست|بلاتکلیف|"
     r"(?:گرفته|اتخاذ|اعلام|نهایی|ابلاغ)\s+نشده|فعلا\s+.{0,25}نشد|"
     rf"(?<![{LET}])آیا(?![{LET}])")
 ONLY_RE = re.compile(rf"(?:صرف[اً]*|فقط|تنها)\s+(?:مربوط\s+به\s+|برای\s+|در\s+)?(?:روز\s+)?(?:{_WD}|\d)")
@@ -432,7 +432,9 @@ def clean_post(t: str) -> str:
     # "Saturday is closed, like last Wednesday": the second weekday is a reference to a past day, not a date of this decision
     t = re.sub(rf"(?:مانند|مثل|همانند|همچون)\s+(?:روز\s+)?(?:\S*\s+)?(?:[{LET}]*شنبه)(?:\s*گذشته)?", " ", t)
     # "... closed, and if necessary it will be held online": the conditional tail is not part of the decision
-    return re.sub(r"\s*(?:و\s*)?در\s+صورت\s+(?:ضرورت|نیاز|لزوم)[^.\n]*", "", t)
+    t = re.sub(r"\s*(?:و\s*)?در\s+صورت\s+(?:ضرورت|نیاز|لزوم)[^.\n]*", "", t)
+    # a separate clause about dormitories ("/ دورمیٰ closed until 1 Dey") has its own dates: it must not extend the school dates
+    return re.sub(r"(?:^|[/\n])\s*(?:تعطیلی\s+)?خوابگاه[^/\n]*", " ", t)
 
 
 # posts sent in by readers ("#پیام_شما", "ارسالی مخاطبین" ...) are not announcements: ignore the whole post

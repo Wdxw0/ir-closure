@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iran School Closures</title>
-<link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="fonts.css"></noscript>
 <style>
   :root {
     --bg: #f3f1ec; --surface: #fbfaf7; --ink: #1c1b21; --ink2: #55525c; --muted: #8c8895;
@@ -300,8 +299,11 @@ const T = {
 };
 const ORDER = ["closed_week", "closed_today", "partial", "open"];
 const $ = s => document.querySelector(s);
-const D = window.STATUSES || { days: {}, dates: [] }, M = window.MAP; let C = {};   // county shapes load after the first paint (counties_data.js is big)
+const D = window.STATUSES || { days: {}, dates: [] }, M = window.MAP; const C = {};   // county shapes arrive per province (c/<province>.json), see ensureCounties()
 const NS = "http://www.w3.org/2000/svg";
+const CN = {}; for (const r of (window.SEARCH || [])) if (r[4] === "c") CN[r[3]] = { fa: r[0], en: r[1] };
+Object.assign(CN, {"isfahan:isfahan-county":{"fa":"اصفهان","en":"Isfahan County"},"hormozgan:kish":{"fa":"کیش","en":"Kish","pf":"بندرلنگه","pe":"Bandar-e-Lengeh"},"hormozgan:hormuz":{"fa":"هرمز","en":"Hormuz","pf":"قشم","pe":"Qeshm"},"tehran:tehran":{"fa":"تهران","en":"Tehran"},"bushehr:kharg":{"fa":"خارک","en":"Kharg","pf":"بوشهر","pe":"Bushehr"}});
+const findC = (p, c) => (C[p] || []).find(x => x.id === c) || (CN[c] ? { id: c, ...CN[c] } : null);
 let picked = null, pickedNm = null;
 function clearPick() { picked = null; pickedNm = null; $("#pk").removeAttribute("d"); $("#hl").removeAttribute("d"); }
 let lang = (navigator.language || "").startsWith("fa") ? "fa" : "en", focus = null, hoverCnt = null, theme = null;
@@ -332,21 +334,13 @@ function buildMap() {
     <rect id="bg" x="-2000" y="-2000" width="6000" height="6000" fill="transparent"/><g id="provs">`;
   for (const id in M.paths) h += `<path class="prov s-open" data-id="${id}" d="${M.paths[id]}"/>`;
   h += `</g><g id="cnts">`;
-  for (const pid in C) if (C[pid].length > 1) {
-    h += `<g class="cg" data-p="${pid}">` + C[pid].filter(c => c.d).map(c => `<path class="cnt s-open" data-c="${c.id}" data-p="${pid}" d="${c.d}"/>`).join("") + `</g>`;
-  }
   h += `</g><g id="ols">` + Object.keys(M.paths).map(id => `<path class="ol" data-id="${id}" d="${M.paths[id]}"/>`).join("") + `</g><g id="isl">` + (M.islands || []).map(i => `<g class="isl" data-p="${i.p}" data-c="${i.c}" data-fa="${i.fa}" data-en="${i.en}"><path class="hit" d="${i.d}"/><path class="dt s-open" d="${i.d}"/></g>`).join("") + `</g><path id="hl" class="hl"/><path id="pk" class="pk"/></svg>
     <button id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
   $("#mapwrap").innerHTML = h;
   document.querySelectorAll(".prov").forEach(p => {
-    p.addEventListener("mouseenter", () => { if (focus) return; showProv(p.dataset.id); mark(p.dataset.id); });
+    p.addEventListener("mouseenter", () => { ensureCounties(p.dataset.id, true); if (focus) return; showProv(p.dataset.id); mark(p.dataset.id); });
     p.addEventListener("mouseleave", () => { if (focus) return; $("#svg").classList.remove("dim"); document.querySelectorAll(".on").forEach(e => e.classList.remove("on")); showProv(null); });
     p.addEventListener("click", e => { e.stopPropagation(); if (focus === p.dataset.id) openSheet(focus); else zoomTo(p.dataset.id); });
-  });
-  document.querySelectorAll(".cnt").forEach(c => {
-    c.addEventListener("mouseenter", () => { $("#hl").setAttribute("d", c.getAttribute("d")); hoverCnt = c.dataset.c; showCounty(c.dataset.p, c.dataset.c); });
-    c.addEventListener("mouseleave", () => { $("#hl").removeAttribute("d"); hoverCnt = picked; if (picked) showCounty(focus, picked, pickedNm); else showProv(focus); });
-    c.addEventListener("click", e => { e.stopPropagation(); hoverCnt = c.dataset.c; showCounty(c.dataset.p, c.dataset.c); openSheet(c.dataset.p, c.dataset.c); });
   });
   document.querySelectorAll(".isl").forEach(g => {
     const p = g.dataset.p, c = g.dataset.c, nm = g.dataset.en ? { fa: g.dataset.fa, en: g.dataset.en } : null;
@@ -356,6 +350,25 @@ function buildMap() {
   });
   $("#bg").addEventListener("click", () => zoomOut());
   $("#back").addEventListener("click", e => { e.stopPropagation(); zoomOut(); });
+}
+function bindCnt(c) {
+  c.addEventListener("mouseenter", () => { $("#hl").setAttribute("d", c.getAttribute("d")); hoverCnt = c.dataset.c; showCounty(c.dataset.p, c.dataset.c); });
+  c.addEventListener("mouseleave", () => { $("#hl").removeAttribute("d"); hoverCnt = picked; if (picked) showCounty(focus, picked, pickedNm); else showProv(focus); });
+  c.addEventListener("click", e => { e.stopPropagation(); hoverCnt = c.dataset.c; showCounty(c.dataset.p, c.dataset.c); openSheet(c.dataset.p, c.dataset.c); });
+}
+function addCountyGroup(pid) {
+  const list = C[pid]; if (!list || list.length < 2 || document.querySelector(`.cg[data-p="${pid}"]`)) return;
+  const g = document.createElementNS(NS, "g"); g.setAttribute("class", "cg"); g.dataset.p = pid;
+  g.innerHTML = list.filter(c => c.d).map(c => `<path class="cnt s-open" data-c="${c.id}" data-p="${pid}" d="${c.d}"/>`).join("");
+  $("#cnts").appendChild(g);
+  g.querySelectorAll(".cnt").forEach(c => { bindCnt(c); c.setAttribute("class", c.getAttribute("class").replace(/\bs-\w+/, "s-" + cntStatus(pid, c.dataset.c))); });
+  paintIslands();
+  if (focus === pid) { refreshFocus(); if (!detail && !hoverCnt) showProv(pid); }
+}
+function refreshFocus() {          // called when a province's county shapes have just arrived
+  if (!focus) return;
+  document.querySelectorAll(".prov").forEach(p => p.classList.toggle("nocnt", p.dataset.id === focus && !(C[focus] && C[focus].length > 1)));
+  document.querySelectorAll(".cg").forEach(g => g.classList.toggle("show", g.dataset.p === focus));
 }
 function paintIslands() {
   document.querySelectorAll(".isl").forEach(g => {
@@ -398,6 +411,7 @@ function zoomTo(pid) {
   $("#back").classList.add("show");
   animateTo([b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h]);
   showProv(pid);
+  ensureCounties(pid, true);
 }
 function zoomOut() {
   if (!focus) return;
@@ -482,7 +496,7 @@ function doSearch() {
   drawHits();
 }
 function hitInfo(r) {
-  const t = T[lang], pn = M.names[r.p][lang], cc = r.c && (C[r.p] || []).find(x => x.id === r.c);
+  const t = T[lang], pn = M.names[r.p][lang], cc = r.c && findC(r.p, r.c);
   const cn = cc ? (lang === "fa" ? (cc.pf || cc.fa) : (cc.pe || cc.en)) : "";
   const st = r.k === "p" ? (provEntry(r.p) || {}).status || "open" : cntStatus(r.p, r.c);
   const stp = r.k !== "p" && (!C[r.p] || C[r.p].length < 2) ? ((provEntry(r.p) || {}).status || "open") : st;
@@ -502,6 +516,8 @@ function goTo(r) {
   closeSheet(); detail = null; $("#panel").classList.remove("detail"); $("#card").classList.remove("detailv");
   if (focus !== r.p) zoomTo(r.p);
   clearPick(); hoverCnt = null;
+  const pick = () => {
+  if (focus !== r.p) return;
   if (r.k !== "p" && C[r.p] && C[r.p].length > 1) {
     picked = r.c; hoverCnt = r.c;
     let ds, nm = null;
@@ -511,6 +527,8 @@ function goTo(r) {
     pickedNm = nm;
     showCounty(r.p, r.c, nm);
   } else showProv(r.p);
+  };
+  if (r.k !== "p" && !C[r.p]) { showProv(r.p); ensureCounties(r.p, true).then(pick); } else pick();
 }
 $("#q").addEventListener("input", doSearch);
 $("#q").addEventListener("focus", () => { if ($("#q").value) doSearch(); });
@@ -580,7 +598,7 @@ function closeDetail() {
 }
 document.addEventListener("click", e => { if (e.target.closest(".dback")) closeDetail(); });
 function detailHTML(pid, cid, isl, inPanel) {
-  const t = T[lang], v = provEntry(pid), cc = cid && (C[pid] || []).find(x => x.id === cid);
+  const t = T[lang], v = provEntry(pid), cc = cid && findC(pid, cid);
   const e = cid ? (v && v.counties && v.counties[cid]) : v, st = e ? e.status : "open";
   let srcs = e && e.sources && e.sources.length ? e.sources : (v && v.sources) || [], isWide = false;
   if (cid && !(e && e.sources && e.sources.length)) isWide = srcs.length > 0;
@@ -638,7 +656,7 @@ function showProv(id) {
 }
 function showCounty(pid, cid, isl) {
   if (detail) return;
-  const t = T[lang], v = provEntry(pid), cc = (C[pid] || []).find(x => x.id === cid); if (!cc) return;
+  const t = T[lang], v = provEntry(pid), cc = findC(pid, cid); if (!cc) return;
   const e = v && v.counties && v.counties[cid], st = e ? e.status : "open";
   const name = isl ? isl[lang] : (lang === "fa" ? cc.fa : cc.en);
   const eyebrow = isl ? `${t.isl} · ${lang === "fa" ? (cc.pf || cc.fa) : (cc.pe || cc.en)} · ${M.names[pid][lang]}` : `${t.countyWord} · ${M.names[pid][lang]}`;
@@ -649,13 +667,48 @@ function showCounty(pid, cid, isl) {
   $("#card").innerHTML = h + metaLine(own, pid, cid);
 }
 buildMap(); render();
-// Heavy county shapes come last, so a slow or throttled connection still shows the map and the data first.
-(function loadCounties() {
-  const s = document.createElement("script");
-  s.src = "counties_data.js?v=2";
-  s.onload = () => { C = window.COUNTIES || {}; if (focus) zoomOut(); buildMap(); render(); };
-  s.onerror = () => setTimeout(loadCounties, 8000);   // retry if the connection dropped it
-  document.head.appendChild(s);
+// ---- small files, retried: a throttled or flaky connection cuts big downloads, so everything heavy comes in little pieces
+function fetchRetry(url, kind, tries) {
+  tries = tries || 6;
+  return new Promise((resolve, reject) => {
+    let n = 0;
+    const go = () => {
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 12000 + n * 5000);   // a stalled transfer is cancelled and started again
+      fetch(url, { signal: ac.signal }).then(r => { if (!r.ok) throw new Error(r.status); return kind === "json" ? r.json() : r.arrayBuffer(); })
+        .then(v => { clearTimeout(to); resolve(v); })
+        .catch(() => { clearTimeout(to); if (++n >= tries) reject(); else setTimeout(go, 500 * n); });
+    };
+    go();
+  });
+}
+const CQ = {}, cwait = []; let cbusy = 0;
+function cpump() {
+  while (cbusy < 3 && cwait.length) {
+    const j = cwait.shift(); cbusy++;
+    fetchRetry("c/" + j.pid + ".json?v=1", "json").then(list => { C[j.pid] = list; addCountyGroup(j.pid); }, () => { delete CQ[j.pid]; })
+      .then(() => { cbusy--; j.res(); cpump(); });
+  }
+}
+function ensureCounties(pid, urgent) {       // county shapes of one province; urgent requests jump the queue
+  if (C[pid]) return Promise.resolve();
+  let j = CQ[pid];
+  if (!j) { j = CQ[pid] = { pid }; j.p = new Promise(res => { j.res = res; }); cwait.push(j); }
+  else if (urgent) { const i = cwait.indexOf(j); if (i > 0) { cwait.splice(i, 1); cwait.unshift(j); } }
+  cpump(); return j.p;
+}
+// quietly fetch every province in the background once the page is up
+{ const prefetch = () => setTimeout(() => Object.keys(M.paths).forEach(pid => ensureCounties(pid)), 1500); document.readyState === "complete" ? prefetch() : addEventListener("load", prefetch); }
+
+// fonts: four small woff2 files (18 / 13 / 21 / 42 KB), the page already shows text in fallback fonts meanwhile
+(function loadFonts() {
+  const F = { geist: ["Geist", "400 700"], instrument: ["Instrument Serif", "400"], vazirmatn: ["Vazirmatn", "400 700"], amiri: ["Amiri", "400"] };
+  const order = lang === "fa" ? ["vazirmatn", "amiri", "geist", "instrument"] : ["geist", "instrument", "vazirmatn", "amiri"];
+  const next = () => {
+    const k = order.shift(); if (!k) return;
+    fetchRetry("fonts/" + k + ".woff2?v=1", "buf", 8)
+      .then(buf => new FontFace(F[k][0], buf, { weight: F[k][1], display: "swap" }).load()).then(f => document.fonts.add(f)).catch(() => {}).then(next);
+  };
+  next(); next();
 })();
 </script>
 </body>

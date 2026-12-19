@@ -284,7 +284,14 @@ function loadScript(url, tries) {   // fetch the file, then run it (the data fil
 let booted = false;
 const searchLoaded = loadScript("search_data.js?v=2", 60).catch(() => {});
 Promise.all([loadScript("map_data.js?v=2", 60), loadScript("statuses.js?t=" + Math.floor(Date.now() / 60000), 60)])   // fresh data every minute
-  .then(() => { booted = true; const m = document.getElementById("slow"); if (m) m.remove(); boot(); });
+  .then(() => {
+    booted = true; const m = document.getElementById("slow"); if (m) m.remove(); boot();
+    if (window.__STALE) {       // a saved copy was shown instantly; now fetch the fresh one and update the page
+      window.__STALE = false;
+      loadScript("statuses.js?t=" + Math.floor(Date.now() / 60000) + "&r=1", 60).then(() => window.__applyFresh && window.__applyFresh()).catch(() => {});
+    }
+  });
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 setTimeout(() => {     // only shows if the connection is really slow
   if (booted) return;
   const m = document.createElement("div"); m.id = "slow";
@@ -328,7 +335,7 @@ const T = {
 };
 const ORDER = ["closed_week", "closed_today", "partial", "open"];
 const $ = s => document.querySelector(s);
-const D = window.STATUSES || { days: {}, dates: [] }, M = window.MAP; const C = {};   // county shapes arrive per province (c/<province>.json), see ensureCounties()
+let D = window.STATUSES || { days: {}, dates: [] }; const M = window.MAP; const C = {};   // county shapes arrive per province (c/<province>.json), see ensureCounties()
 const NS = "http://www.w3.org/2000/svg";
 const CN = {};
 Object.assign(CN, {"isfahan:isfahan-county":{"fa":"اصفهان","en":"Isfahan County"},"hormozgan:kish":{"fa":"کیش","en":"Kish","pf":"بندرلنگه","pe":"Bandar-e-Lengeh"},"hormozgan:hormuz":{"fa":"هرمز","en":"Hormuz","pf":"قشم","pe":"Qeshm"},"tehran:tehran":{"fa":"تهران","en":"Tehran"},"bushehr:kharg":{"fa":"خارک","en":"Kharg","pf":"بوشهر","pe":"Bushehr"}});
@@ -339,14 +346,25 @@ let lang = (navigator.language || "").startsWith("fa") ? "fa" : "en", focus = nu
 try { lang = localStorage.getItem("lang") || lang; theme = localStorage.getItem("theme"); } catch (e) {}
 
 // ---- dates: older files only had "today"/"tomorrow"
-if (D.days && D.days.today && !D.dates) {
-  const days = {}; for (const k of ["today", "tomorrow"]) if (D.days[k]) days[D.days[k].date] = D.days[k];
-  D.days = days; D.dates = Object.keys(days); D.today = D.dates[0];
+let DATES, TODAY;
+function ingest() {
+  if (D.days && D.days.today && !D.dates) {
+    const days = {}; for (const k of ["today", "tomorrow"]) if (D.days[k]) days[D.days[k].date] = D.days[k];
+    D.days = days; D.dates = Object.keys(days); D.today = D.dates[0];
+  }
+  DATES = D.dates || Object.keys(D.days);
 }
-const DATES = D.dates || Object.keys(D.days);
+ingest();
 const tehranToday = () => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran" }).format(new Date()); } catch (e) { return DATES[0]; } };
-let day = (() => { const t = tehranToday(); return DATES.includes(t) ? t : (t > DATES[DATES.length - 1] ? DATES[DATES.length - 1] : DATES[0]); })();
-const TODAY = day;
+const pickDay = () => { const t = tehranToday(); return DATES.includes(t) ? t : (t > DATES[DATES.length - 1] ? DATES[DATES.length - 1] : DATES[0]); };
+let day = pickDay();
+TODAY = day;
+window.__applyFresh = () => {     // fresh data arrived after a saved copy was shown
+  const picked = day !== TODAY ? day : null;
+  D = window.STATUSES || D; ingest(); TODAY = pickDay();
+  day = picked && DATES.includes(picked) ? picked : TODAY;
+  render();
+};
 const isoDate = iso => new Date(iso + "T12:00:00");
 const isOff = iso => [4, 5].includes(isoDate(iso).getDay());      // Thursday (4) and Friday (5)
 

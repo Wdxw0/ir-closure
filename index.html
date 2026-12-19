@@ -263,10 +263,39 @@
   <button class="x" id="sheetX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="sheetBody"></div></div></div>
 
-<script src="map_data.js"></script>
-<script src="search_data.js"></script>
-<script>document.write('<script src="statuses.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>   <!-- fresh data every minute: no stale browser/CDN copy -->
 <script>
+// Nothing blocks the page: every data file is fetched on its own, with a timeout and retries (a stalled transfer is cancelled and started again).
+function fetchRetry(url, kind, tries) {
+  tries = tries || 6;
+  return new Promise((resolve, reject) => {
+    let n = 0;
+    const go = () => {
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 10000 + Math.min(n, 6) * 4000);
+      fetch(url, { signal: ac.signal }).then(r => { if (!r.ok) throw new Error(r.status); return kind === "json" ? r.json() : kind === "buf" ? r.arrayBuffer() : r.text(); })
+        .then(v => { clearTimeout(to); resolve(v); })
+        .catch(() => { clearTimeout(to); if (++n >= tries) reject(new Error("failed " + url)); else setTimeout(go, Math.min(400 * n, 4000)); });
+    };
+    go();
+  });
+}
+function loadScript(url, tries) {   // fetch the file, then run it (the data files just assign window.X = ...)
+  return fetchRetry(url, "text", tries).then(t => { const s = document.createElement("script"); s.text = t; document.head.appendChild(s); });
+}
+let booted = false;
+const searchLoaded = loadScript("search_data.js?v=2", 60).catch(() => {});
+Promise.all([loadScript("map_data.js?v=2", 60), loadScript("statuses.js?t=" + Math.floor(Date.now() / 60000), 60)])   // fresh data every minute
+  .then(() => { booted = true; const m = document.getElementById("slow"); if (m) m.remove(); boot(); });
+setTimeout(() => {     // only shows if the connection is really slow
+  if (booted) return;
+  const m = document.createElement("div"); m.id = "slow";
+  const fa = /^fa/i.test(navigator.language || "");
+  m.setAttribute("style", "position:fixed;left:0;right:0;top:45%;text-align:center;font:14px/1.6 system-ui,sans-serif;color:#888;padding:0 24px");
+  m.textContent = fa ? "اتصال کند است؛ در حال بارگذاری…" : "Slow connection, still loading…";
+  document.body.appendChild(m);
+}, 6000);
+</script>
+<script>
+function boot() {
 const T = {
   en: {
     ph: "Search a city, county or province", none: "No match", kP: "Province", kC: "County", kT: "City", inn: "in", isl: "Island",
@@ -301,7 +330,7 @@ const ORDER = ["closed_week", "closed_today", "partial", "open"];
 const $ = s => document.querySelector(s);
 const D = window.STATUSES || { days: {}, dates: [] }, M = window.MAP; const C = {};   // county shapes arrive per province (c/<province>.json), see ensureCounties()
 const NS = "http://www.w3.org/2000/svg";
-const CN = {}; for (const r of (window.SEARCH || [])) if (r[4] === "c") CN[r[3]] = { fa: r[0], en: r[1] };
+const CN = {};
 Object.assign(CN, {"isfahan:isfahan-county":{"fa":"اصفهان","en":"Isfahan County"},"hormozgan:kish":{"fa":"کیش","en":"Kish","pf":"بندرلنگه","pe":"Bandar-e-Lengeh"},"hormozgan:hormuz":{"fa":"هرمز","en":"Hormuz","pf":"قشم","pe":"Qeshm"},"tehran:tehran":{"fa":"تهران","en":"Tehran"},"bushehr:kharg":{"fa":"خارک","en":"Kharg","pf":"بوشهر","pe":"Bushehr"}});
 const findC = (p, c) => (C[p] || []).find(x => x.id === c) || (CN[c] ? { id: c, ...CN[c] } : null);
 let picked = null, pickedNm = null;
@@ -474,7 +503,13 @@ $("#langBtn").addEventListener("click", () => { lang = lang === "fa" ? "en" : "f
 const sNorm = x => String(x || "").replace(/[‌‏‎]/g, " ").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[ً-ٟـ]/g, "")
   .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
   .replace(/^(?:شهرستان|شهر|استان)\s+/, "").replace(/[-_.']/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
-const SIDX = (window.SEARCH || []).map(r => ({ fa: r[0], en: r[1], p: r[2], c: r[3], k: r[4], nf: sNorm(r[0]), ne: sNorm(r[1]), i: r[5] }));
+let SIDX = [];
+function initSearch() {        // search data is loaded on its own and is not needed for the first screen
+  for (const r of (window.SEARCH || [])) if (r[4] === "c" && !CN[r[3]]) CN[r[3]] = { fa: r[0], en: r[1] };
+  SIDX = (window.SEARCH || []).map(r => ({ fa: r[0], en: r[1], p: r[2], c: r[3], k: r[4], nf: sNorm(r[0]), ne: sNorm(r[1]), i: r[5] }));
+  if ($("#q").value) doSearch();
+}
+searchLoaded.then(initSearch);
 let hits = [], act = -1;
 function doSearch() {
   const q = sNorm($("#q").value), box = $("#res");
@@ -667,20 +702,7 @@ function showCounty(pid, cid, isl) {
   $("#card").innerHTML = h + metaLine(own, pid, cid);
 }
 buildMap(); render();
-// ---- small files, retried: a throttled or flaky connection cuts big downloads, so everything heavy comes in little pieces
-function fetchRetry(url, kind, tries) {
-  tries = tries || 6;
-  return new Promise((resolve, reject) => {
-    let n = 0;
-    const go = () => {
-      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 12000 + n * 5000);   // a stalled transfer is cancelled and started again
-      fetch(url, { signal: ac.signal }).then(r => { if (!r.ok) throw new Error(r.status); return kind === "json" ? r.json() : r.arrayBuffer(); })
-        .then(v => { clearTimeout(to); resolve(v); })
-        .catch(() => { clearTimeout(to); if (++n >= tries) reject(); else setTimeout(go, 500 * n); });
-    };
-    go();
-  });
-}
+// ---- small files, retried (fetchRetry is defined at the top of the page)
 const CQ = {}, cwait = []; let cbusy = 0;
 function cpump() {
   while (cbusy < 3 && cwait.length) {
@@ -710,6 +732,7 @@ function ensureCounties(pid, urgent) {       // county shapes of one province; u
   };
   next(); next();
 })();
+}
 </script>
 </body>
 </html>

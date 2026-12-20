@@ -38,6 +38,7 @@ def norm(t: str) -> str:
     t = re.sub(rf"(?<![{LET}])اذر(?=ماه|[^{LET}]|$)", "آذر", t)      # "اذر" without the madda is common in channel posts
     t = re.sub(rf"(?<![{LET}])ابان(?![{LET}])", "آبان", t)
     t = t.replace("فضای مجازی", " ")
+    t = re.sub(rf"(?<![{LET}])اول\s+(?=(?:{_MON})(?![{LET}]))", "1 ", t)      # "اول دی ماه" = 1 Dey
     return " ".join(t.split())
 
 
@@ -310,7 +311,7 @@ CLOSE_WORD_RE = re.compile(r"تعطیل|غیر ?حضوری|مجازی")
 
 
 # "By government resolution, Tuesday 1 Dey, education is virtual": a nationwide decision that never says "whole country"
-GOV_RE = re.compile(r"مصوبه\s+(?:دولت|هیئت|ستاد|شورای\s+عالی)|تصمیم\s+(?:دولت|هیئت\s+وزیران)|هیئت\s+وزیران|ستاد\s+(?:ملی|مدیریت)")
+GOV_RE = re.compile(r"سخنگوی\s+وزارت\s+آموزش|وزیر\s+آموزش|مصوبه\s+(?:دولت|هیئت|ستاد|شورای\s+عالی)|تصمیم\s+(?:دولت|هیئت\s+وزیران)|هیئت\s+وزیران|ستاد\s+(?:ملی|مدیریت)")
 EDU_RE = re.compile(r"آموزش(?!\s*عالی)|مدرس|مدارس|کلاس|دانش ?آموز")
 
 
@@ -335,8 +336,14 @@ def _negated(seg, m):
     return NEG_RE.search(seg[m.end(): m.end() + 45]) is not None
 
 
+NO_ONLINE_RE = re.compile(r"(?:برگزار|ارائه|اجرا)\s+نشدن\s+(?:آموزش|کلاس ?ها(?:ی)?|فعالیت)?\s*(?:های\s+)?(?:غیرحضوری|مجازی)(?:\s+مدارس)?"
+                          r"|(?:آموزش|کلاس|فعالیت)\s*(?:های\s+)?(?:غیرحضوری|مجازی)\s+(?:هم\s+)?(?:نخواهند|نخواهد)\s+(?:داشت|بود|شد)"
+                          r"|(?:آموزش|کلاس|فعالیت)\s*(?:های\s+)?(?:غیرحضوری|مجازی)\s+(?:هم\s+)?(?:نداریم|ندارند|ندارد)")
+
+
 def decide(seg: str, list_mode: bool, has_dates: bool):
     """-> (polarity 'closed'|'open'|None, level 'all'|'primary'|'secondary')"""
+    seg = NO_ONLINE_RE.sub(lambda m: " " * len(m.group(0)), seg)      # "no online classes either": part of the closure, not a denial of it
     closed, neg = [], []
     for m in CLOSED_RE.finditer(seg):
         (neg if _negated(seg, m) else closed).append(m.start())
@@ -431,9 +438,13 @@ PROMO_RE = re.compile(r"(?:✅|🆔|📣|📌|🔻|🔔)?\s*[^\n./]{0,60}(?:او
 HEDGE_TAIL_RE = re.compile(r"\s+و\s+(?:(?!\sو\s)[^،.\n])*?(?:ممکن(?:ه| است| می)|احتمال|شاید)[^.\n]*")
 
 
+SLOGAN_RE = re.compile(r"(?:^|\s)اینجا\s+\S+(?:\s+\S+)?\s+است[^\n]*|\[@\w+\]\(https?://t\.me/[^)]*\)")
+
+
 def clean_post(t: str) -> str:
     """Take out what is not news: a channel's own signature line, and a trailing "... and maybe X too" clause."""
     t = PROMO_RE.sub("", t)
+    t = SLOGAN_RE.sub(" ", t)          # "اینجا زنجان است 👇 [@zanjandili](...)": the channel's own city, not the news
     t = HEDGE_TAIL_RE.sub("", t)
     # "Saturday is closed, like last Wednesday": the second weekday is a reference to a past day, not a date of this decision
     t = re.sub(rf"(?:مانند|مثل|همانند|همچون)\s+(?:روز\s+)?(?:\S*\s+)?(?:[{LET}]*شنبه)(?:\s*گذشته)?", " ", t)

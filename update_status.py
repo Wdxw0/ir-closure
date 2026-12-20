@@ -30,8 +30,19 @@ def fetch_channel(channel, pages, delay=0.7, cutoff=None, known=()):
     posts, before = {}, None
     for _ in range(pages):
         url = f"https://t.me/s/{channel}" + (f"?before={before}" if before else "")
-        r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
-        r.raise_for_status()
+        r = None
+        for attempt in range(4):                    # a long backfill meets rate limits: wait and try again, never lose what was already read
+            try:
+                r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+                r.raise_for_status()
+                break
+            except Exception:
+                r = None
+                time.sleep(3 * (attempt + 1))
+        if r is None:
+            if not posts:
+                raise RuntimeError("could not read " + url)
+            break
         soup = BeautifulSoup(r.text, "html.parser")
         msgs = soup.select("div.tgme_widget_message[data-post]")
         if not msgs:
@@ -115,6 +126,10 @@ def load_cache():
         return {}
 
 
+KEEP_DAYS = 10      # ordinary posts stay in the cache this long
+GRACE_DAYS = 2      # a post that announces closure dates stays until its last date + this many days ("until the end of the month" is still known weeks later)
+MAX_KEEP_DAYS = 60  # nothing stays longer than this, whatever dates it names
+LAST_DATE = {}      # post url -> last date its closure events cover (filled by build())
 N_DAYS = 8          # today + the next 7 days (the calendar in the page)
 
 
@@ -130,6 +145,7 @@ def build(posts, model, threshold, now):
         evs = X.analyze_post(p["text"], datetime.strptime(p["time"], "%Y-%m-%d %H:%M"), p["id"], p["url"])
         if evs:
             used += 1
+            LAST_DATE[p["url"]] = max(d for e in evs for d in e.dates)
         events += evs
     days = {}
     for label, d in ((( now.date() + timedelta(days=i)).isoformat(), now.date() + timedelta(days=i)) for i in range(N_DAYS)):
@@ -215,13 +231,19 @@ def run_once(a, now=None):
                 posts.update(fetch_rss(url))
             except Exception as e:
                 print(f"  rss {url}: FAILED ({e})")
-        keep = (tehran_now() - timedelta(days=10)).strftime("%Y-%m-%d")
+        keep = (tehran_now() - timedelta(days=MAX_KEEP_DAYS)).strftime("%Y-%m-%d")
         posts = {k: v for k, v in posts.items() if v["time"] >= keep}
-        json.dump(posts, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(posts, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)       # saved before reading, so a crash below loses nothing
         now = now or tehran_now()
     print(f"[{now:%Y-%m-%d %H:%M}] {len(posts)} posts")
     out = build(posts, model, a.threshold, now)
     write(out)
+    if not a.demo:
+        base = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+        grace = (now - timedelta(days=GRACE_DAYS)).strftime("%Y-%m-%d")
+        kept = {k: v for k, v in posts.items() if v["time"] >= base or LAST_DATE.get(v["url"], "") >= grace}
+        json.dump(kept, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"  cache: {len(kept)} posts kept ({len(kept) - sum(1 for v in posts.values() if v['time'] >= base)} older ones because their closures are still running), {len(posts) - len(kept)} dropped")
     stale = (now - timedelta(days=3)).strftime("%Y-%m-%d %H:%M")
     for name, st in sorted(out["sources"].items(), key=lambda kv: kv[0].lower()):
         flag = "  <-- no post in 3 days, probably dead" if st["newest"] < stale else ""
@@ -237,7 +259,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", action="append")
     ap.add_argument("--pages", type=int, default=40, help="max pages per run (stops at 3 days back)")
-    ap.add_argument("--days", type=float, default=3, help="how far back to fetch when the saved posts do not reach that far (use 10 for a one-time backfill)")
+    ap.add_argument("--days", type=float, default=3, help="how far back to fetch when the saved posts do not reach that far (use 25 for a one-time backfill)")
     ap.add_argument("--model", default="model.joblib")
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--loop", type=float, default=0, help="minutes between updates")

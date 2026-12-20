@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -49,7 +49,7 @@ jobs:
       - name: Fetch, extract, build statuses
         run: |
           if [ "${{ inputs.backfill }}" = "true" ]; then
-            python update_status.py --pages 120 --days 10
+            python update_status.py --pages 400 --days 25
           else
             python update_status.py --pages 40
           fi

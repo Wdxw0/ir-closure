@@ -298,14 +298,20 @@ PENDING_RE = re.compile(
     r"تصمیم ?(?:گیری|نهایی).{0,40}(?:خواهد|می ?شود)|منتظر|"
     r"نظر ?سنجی|\u061f|\?|انتظار\s+(?:تایید|تأیید|تاییدیه|ابلاغ)|"
     r"اختیار\s+تصمیم|به\s+عهده|بر\s+عهده|گرمایشی|"
+    rf"شنبه\s+ها(?![{LET}])|"
     r"کلاسا|اینترنت[^.\n]{0,150}رایگان|رایگان[^.\n]{0,50}شاد|بستگی\s+دارد|انتخاب\s+دولت|مترمکعب|دور\s*کار|مادران\s+شاغل|تابع\s+(?:تصمیم|مصوب)|احتمال\s+(?:\d+\s*درصد\S*\s+)?(?:تعطیلی|غیر ?حضوری|مجازی|ادامه|تمدید)|محتمل|هنوز|مشخص\s+نیست|بلاتکلیف|"
     r"(?:گرفته|اتخاذ|اعلام|نهایی|ابلاغ)\s+نشده|فعلا\s+.{0,25}نشد|"
     rf"(?<![{LET}])آیا(?![{LET}])")
 ONLY_RE = re.compile(rf"(?:صرف[اً]*|فقط|تنها)\s+(?:مربوط\s+به\s+|برای\s+|در\s+)?(?:روز\s+)?(?:{_WD}|\d)")
-NOT_SCHOOL_SUBJECT_RE = re.compile(r"اماکن|مراکز|ورزش|باشگاه|استخر|بانک|بیمارستان|درمانگاه|پست|مترو|اتوبوس|پرواز|فرودگاه|دادگاه|دادگستری|شهرداری|ادارات|اداره|سینما|موزه|کتابخانه|مساجد|حرم|بازار|مسابقات|لیگ|جشنواره|همایش|کنکور|آزمون|امتحان|واحدهای|اسناد\s+رسمی|دفاتر|سردفتر|دفتریار|ثبت\s+احوال|گذرنامه|دانشگاه\s+آزاد")
+NOT_SCHOOL_SUBJECT_RE = re.compile(r"اماکن|مراکز|ورزش|باشگاه|استخر|بانک|بیمارستان|درمانگاه|پست|مترو|اتوبوس|پرواز|فرودگاه|دادگاه|دادگستری|شهرداری|ادارات|اداره|سینما|موزه|کتابخانه|مساجد|حرم|بازار|مسابقات|لیگ|جشنواره|همایش|کنکور|آزمون|امتحان|واحدهای|اسناد\s+رسمی|دفاتر|سردفتر|دفتریار|ثبت\s+احوال|گذرنامه|دانشگاه\s+آزاد|دستگاه(?:\s*های)?\s*اجرایی|کارکنان|کارمندان|ساعات?\s+کاری|وقت\s+اداری")
 STRICT_SCHOOL_RE = re.compile(r"مدرس|مدارس|دانش ?آموز|دبستان|دبیرستان|کودکستان|ابتدایی|متوسطه")
 NATION_RE = re.compile(r"(?:سراسر|کل|تمام(?:ی)?|همه|کلیه)\s+(?:کشور|استان ?ها(?:ی کشور)?)|(?:تعطیلی|تعطیل)\s+سراسری|سراسری\s+(?:شد|است|اعلام)")
 CLOSE_WORD_RE = re.compile(r"تعطیل|غیر ?حضوری|مجازی")
+
+
+# "By government resolution, Tuesday 1 Dey, education is virtual": a nationwide decision that never says "whole country"
+GOV_RE = re.compile(r"مصوبه\s+(?:دولت|هیئت|ستاد|شورای\s+عالی)|تصمیم\s+(?:دولت|هیئت\s+وزیران)|هیئت\s+وزیران|ستاد\s+(?:ملی|مدیریت)")
+EDU_RE = re.compile(r"آموزش(?!\s*عالی)|مدرس|مدارس|کلاس|دانش ?آموز")
 
 
 def looks_national(text: str) -> bool:
@@ -476,6 +482,7 @@ def analyze_post(text: str, posted: datetime, post_id: int = 0, url: str = ""):
     default_day = posted.date() if posted.hour < 12 else posted.date() + timedelta(days=1)
     while persian_weekday(default_day) == 6:          # Friday is never a school day: an undated post means the next working day
         default_day += timedelta(days=1)
+    GOV_DEC = bool(GOV_RE.search(t))
     events = []
     for idx, (seg, dates) in enumerate(zip(segs, seg_dates)):
         if PENDING_RE.search(seg):
@@ -506,6 +513,19 @@ def analyze_post(text: str, posted: datetime, post_id: int = 0, url: str = ""):
                     posted=posted.isoformat(timespec="minutes"), post_id=post_id, url=url,
                     text=seg[:700], assumed_date=dates is None, fill=True, source=source_of(url)))
             continue
+        # a government decision (anywhere in the post) that makes education virtual / closed on a named day, with no place named at all
+        if GOV_DEC and dates and not post_provs and not find_places(seg)[1] and not EXC_RE.search(seg):
+            _m = EDU_RE.search(seg)
+            if _m:
+                pol_g, lvl_g = decide(seg[_m.start():], list_mode, True)
+                if pol_g == "closed":
+                    for p in PROVINCES:
+                        events.append(Event(
+                            province=p["id"], polarity="closed", level=lvl_g, scope="province",
+                            dates=[x.isoformat() for x in sorted(dates)],
+                            posted=posted.isoformat(timespec="minutes"), post_id=post_id, url=url,
+                            text=seg[:700], assumed_date=False, fill=True, source=source_of(url)))
+                    continue
         ex = EXC_RE.search(seg)
         exc_tail = None
         if ex:

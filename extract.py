@@ -311,6 +311,8 @@ CLOSE_WORD_RE = re.compile(r"تعطیل|غیر ?حضوری|مجازی")
 
 
 # "By government resolution, Tuesday 1 Dey, education is virtual": a nationwide decision that never says "whole country"
+INPERSON_REST_RE = re.compile(r"(?P<head>.*?)(?:به\s*صورت\s+)?حضوری\s+و\s+در\s+سایر\s+(?:نقاط|مناطق|شهرستان\s*ها|شهرها|شهرستانها)(?:\s+استان)?\s+(?:غیرحضوری|مجازی|تعطیل)")
+SOME_RE = re.compile(r"(?:برخی|بعضی|تعدادی|چند)\s+(?:از\s+)?(?:شهرستان|شهر|مناطق|نقاط|روستا|بخش)")
 GOV_RE = re.compile(r"سخنگوی\s+وزارت\s+آموزش|وزیر\s+آموزش|مصوبه\s+(?:دولت|هیئت|ستاد|شورای\s+عالی)|تصمیم\s+(?:دولت|هیئت\s+وزیران)|هیئت\s+وزیران|ستاد\s+(?:ملی|مدیریت)")
 EDU_RE = re.compile(r"آموزش(?!\s*عالی)|مدرس|مدارس|کلاس|دانش ?آموز")
 
@@ -450,6 +452,7 @@ def clean_post(t: str) -> str:
     t = re.sub(rf"(?:مانند|مثل|همانند|همچون)\s+(?:روز\s+)?(?:\S*\s+)?(?:[{LET}]*شنبه)(?:\s*گذشته)?", " ", t)
     # "... closed, and if necessary it will be held online": the conditional tail is not part of the decision
     t = re.sub(r"\s*(?:و\s*)?در\s+صورت\s+(?:ضرورت|نیاز|لزوم)[^.\n]*", "", t)
+    t = re.sub(r"(?:^|(?<=[/\s]))(?:چنانچه|اگر|در\s*صورتی\s*که)\s[^/\n.]*", " ", t)      # "if some counties ... they will announce locally": a condition, not news
     # a separate clause about dormitories ("/ دورمیٰ closed until 1 Dey") has its own dates: it must not extend the school dates
     return re.sub(r"(?:^|[/\n])\s*(?:تعطیلی\s+)?خوابگاه[^/\n]*", " ", t)
 
@@ -537,6 +540,30 @@ def analyze_post(text: str, posted: datetime, post_id: int = 0, url: str = ""):
                             posted=posted.isoformat(timespec="minutes"), post_id=post_id, url=url,
                             text=seg[:700], assumed_date=False, fill=True, source=source_of(url)))
                     continue
+        # "in A, B and C it is in person, in the rest of the province online": the province is closed EXCEPT the listed places
+        _ip = INPERSON_REST_RE.search(seg)
+        if _ip and dates:
+            head = re.sub(r"\([^)]*\)", " ", seg[:_ip.end("head")])       # "(except districts X, Y)": parts of a county, not drawn on the map
+            _, hp, _hq = find_places(head)
+            pids = {x[2] for x in hp} or set(post_provs)
+            if len(pids) == 1:
+                pid = next(iter(pids))
+                names = list(dict.fromkeys(x[4] for x in hp if x[3] == "city" and x[2] == pid))
+                lst = head[head.find("شهرستان"):] if "شهرستان" in head else head
+                for tok in re.split(r"[،,]|\sو\s", lst):             # "A, B, C": names the place finder skipped (e.g. a bare "Rudbar")
+                    words = tok.split()
+                    for n in (3, 2, 1):
+                        if len(words) >= n and resolve_counties(pid, [" ".join(words[-n:])]):
+                            names.append(" ".join(words[-n:]))
+                            break
+                names = list(dict.fromkeys(names))
+                if names:
+                    events.append(Event(
+                        province=pid, polarity="closed", level="all", scope="province",
+                        dates=[x.isoformat() for x in sorted(dates)],
+                        posted=posted.isoformat(timespec="minutes"), post_id=post_id, url=url,
+                        text=seg[:700], except_cities=names, source=source_of(url)))
+            continue
         ex = EXC_RE.search(seg)
         exc_tail = None
         if ex:
@@ -621,6 +648,8 @@ def analyze_post(text: str, posted: datetime, post_id: int = 0, url: str = ""):
             cities = list(dict.fromkeys(qual_ev.get(pid, []) + ([] if pid in explicit else alias_ev.get(pid, []))))
             if inherited and not cities:
                 cities = list(dict.fromkeys(ctx_cities))
+            if not cities and SOME_RE.search(seg):
+                continue            # "schools of SOME counties of X are online": which ones is in the lines that follow, never the whole province
             ev = Event(
                 province=pid, polarity=pol, level=level,
                 scope="cities" if cities else "province",
